@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>realyin 的作品</title>
-<meta name="description" content="realyin 正在做的东西：鲸醒 WhaleUp（会施法的防沉迷桌宠）、阅见 Gist（iPhone 深读文库）和 Scope Lineage（把 Spark/Hive SQL 变成可追溯事实的血缘分析器）。">
+<meta name="description" content="realyin 正在做的东西：Scope Lineage（把 Spark/Hive SQL 变成可追溯事实的血缘分析器）、阅见 Gist（iPhone 深读文库）和鲸醒 WhaleUp（会施法的防沉迷桌宠）。">
 <meta property="og:title" content="realyin 的作品">
-<meta property="og:description" content="鲸醒 WhaleUp · Scope Lineage">
+<meta property="og:description" content="Scope Lineage · 阅见 Gist · 鲸醒 WhaleUp">
 <meta property="og:image" content="assets/whaleup/ring.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐋</text></svg>">
 <style>
@@ -52,7 +52,7 @@ body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 16px/1.75 var(--sans); -webkit-font-smoothing: antialiased;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: var(--sea); text-decoration: none; }
 a:hover { text-decoration: underline; }
 code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: .1em .35em; border-radius: 5px; }
@@ -227,9 +227,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="wrap">
     <a class="brand" href="#top">realyin</a>
     <div class="links">
-      <a href="#whaleup">鲸醒</a>
-      <a href="#yuejian">阅见</a>
       <a href="#scope-lineage">Scope Lineage</a>
+      <a href="#yuejian">阅见</a>
+      <a href="#whaleup">鲸醒</a>
       <a class="hide-sm" href="https://github.com/realyin">GitHub</a>
     </div>
   </div>
@@ -239,12 +239,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="wrap">
     <p class="eyebrow">Projects · realyin</p>
     <h1>我在做的东西</h1>
-    <p class="lead">一个住在 Mac 屏幕角落、帮你戒掉刷短视频的桌宠，一个陪你把文章读深读透的 iPhone 文库，还有一个把复杂 SQL 拆成可验证事实的血缘分析器。</p>
+    <p class="lead">一个把复杂 SQL 拆成可验证事实的血缘分析器，一个陪你把文章读深读透的 iPhone 文库，还有一个住在 Mac 屏幕角落、帮你戒掉刷短视频的桌宠。</p>
     <div class="cards">
-      <a class="pcard" href="#whaleup">
-        <span class="tag">macOS · iPhone · Swift</span>
-        <h3>🐋 鲸醒 WhaleUp</h3>
-        <p>会施法的大肥鱼。看你刷太久就劝你，劝不动就飞到浏览器上把网页关掉。</p>
+      <a class="pcard" href="#scope-lineage">
+        <span class="tag">Python · Spark/Hive SQL · 数据血缘</span>
+        <h3>🧬 Scope Lineage</h3>
+        <p>把 Spark/Hive SQL 转换成结构化、可追溯的事实，供 Agent、RAG 和 AI 知识库使用。</p>
         <div class="go">往下看 →</div>
       </a>
       <a class="pcard" href="#yuejian">
@@ -253,168 +253,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <p>个人深读文库。划线、批注、拆长句、问 AI，回答都标出依据的原文。</p>
         <div class="go">往下看 →</div>
       </a>
-      <a class="pcard" href="#scope-lineage">
-        <span class="tag">Python · Spark/Hive SQL · 数据血缘</span>
-        <h3>🧬 Scope Lineage</h3>
-        <p>把 Spark/Hive SQL 转换成结构化、可追溯的事实，供 Agent、RAG 和 AI 知识库使用。</p>
+      <a class="pcard" href="#whaleup">
+        <span class="tag">macOS · iPhone · Swift</span>
+        <h3>🐋 鲸醒 WhaleUp</h3>
+        <p>会施法的大肥鱼。看你刷太久就劝你，劝不动就飞到浏览器上把网页关掉。</p>
         <div class="go">往下看 →</div>
       </a>
     </div>
   </div>
 </header>
-
-<!-- ============ WhaleUp ============ -->
-<section class="project" id="whaleup">
-  <div class="wrap">
-    <div class="phead">
-      <h2>鲸醒 WhaleUp</h2>
-      <span class="meta">macOS 13+ · iPhone · MIT</span>
-    </div>
-    <p class="tagline">一条住在 Mac 屏幕右下角、会施法的大肥鱼。平时陪着你；发现你刷短视频、刷没营养的内容太久了，就冒出来劝你。</p>
-    <blockquote>凌晨两点，你：“再刷最后一个。”<br>她：“……你已经刷了 47 分钟了哦。”</blockquote>
-    <div class="btns">
-      <a class="btn primary" href="https://github.com/realyin/whale-up">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        在 GitHub 上看源码
-      </a>
-      <a class="btn" href="#whaleup-install">怎么安装</a>
-    </div>
-
-    <figure class="hero-media">
-      <img src="assets/whaleup/hero.gif" width="720" height="405" alt="鲸醒的大肥鱼飞到浏览器上挥魔杖，把网页关掉">
-    </figure>
-    <p class="caption">她飞到浏览器右上角挥魔杖，“砰”地把网页关掉，再飞回来。</p>
-
-    <h3 class="sub">她会做什么</h3>
-    <div class="features">
-      <div class="feat"><div class="ico">⏱️</div><h4>记账</h4><p>每个网站、每个 App 每天用了多久。一天从凌晨 4 点开始算，熬夜刷到凌晨也记在当天。</p></div>
-      <div class="feat"><div class="ico">🥦</div><h4>分得清有没有营养</h4><p>接上 DeepSeek、Claude、OpenAI 兼容接口或本机 Ollama（用你自己的 Key），学习时不打扰，刷没营养的才管。</p></div>
-      <div class="feat"><div class="ico">💬</div><h4>逐级劝导</h4><p>劝导文案会根据你正在看的内容来写，越劝越认真。不听劝？那就到下一级。</p></div>
-      <div class="feat"><div class="ico">🪄</div><h4>强制关闭</h4><p>给抖音、B 站这类网站设每天的总时长，刷满就关，当天再打开也关。想放松限制，得手打一串 20 位随机码。</p></div>
-      <div class="feat"><div class="ico">📓</div><h4>日结与周复盘</h4><p>每天写一段小结、每周写一篇复盘，可以直接写进 Obsidian。</p></div>
-      <div class="feat"><div class="ico">🍚</div><h4>陪着你</h4><p>饭点捧着大碗米饭开吃，坐久了伸懒腰，你离开就睡着。右键点她，功能会围着她转一圈。</p></div>
-    </div>
-
-    <h3 class="sub">从提醒到施法，一共四级<small>默认连续刷满 20 分钟开始提醒，夜里 23:00 到 6:00 只要 5 分钟</small></h3>
-    <div class="steps">
-      <div class="step"><div class="dot">1</div><h4>气泡提醒</h4><p>在她头顶的气泡里说，用二次元少女音读出来。</p></div>
-      <div class="step"><div class="dot">2</div><h4>倒计时</h4><p>“再刷 5 分钟”可以，5 分钟后语气会更认真。</p></div>
-      <div class="step"><div class="dot">3</div><h4>问你为什么在刷</h4><p>写下理由。这些原因会进到趋势和复盘里。</p></div>
-      <div class="step"><div class="dot">4</div><h4>施法关闭</h4><p>只关当前这一页，浏览器和其他标签页都不动。</p></div>
-    </div>
-    <p class="note">觉得她关错了？可以点“我需要看这个”跟她讲道理，说服了她就放行这一条。</p>
-
-    <h3 class="sub">看看界面</h3>
-    <div class="shots">
-      <figure class="shot">
-        <img src="assets/whaleup/ring.png" width="1000" height="760" alt="右键点大肥鱼，功能按钮围成一圈：动作、施魔法、今天、加入名单、暂停 1 小时、更多" loading="lazy">
-        <figcaption>右键点她：动作、施魔法、今天、加入名单……顶上的缎带是今天的概况</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/whaleup/today.png" width="1300" height="911" alt="今天页：一句话小结、全天色带、有营养和没营养网站的时长" loading="lazy">
-        <figcaption>“今天”页：教练的一句话小结、0–24 点色带、时间花在了哪</figcaption>
-      </figure>
-    </div>
-
-    <h3 class="sub">数据留在你的电脑上</h3>
-    <div class="split">
-      <div class="panel">
-        <h4>🔒 隐私</h4>
-        <ul>
-          <li>时长统计和浏览记录都只存在本机</li>
-          <li>银行、支付、邮箱、医疗、政务这类网站默认连标题都不记</li>
-          <li>发给大模型的只有判断需要的字段，API Key 存在系统钥匙串里</li>
-          <li>可以按天、按网站删除记录</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h4>📱 也有 iPhone 版</h4>
-        <ul>
-          <li>免费 Apple 账号就能装</li>
-          <li>用快捷指令自动化加 Safari 扩展来实现</li>
-          <li>Mac 上另有 Chrome / Safari 扩展，用来记录看过的内容</li>
-          <li>宣传短片用 Remotion 写成，源码在仓库里</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3 class="sub" id="whaleup-install">安装<small>需要 macOS 13 以上和 Xcode（或 Swift 6 工具链），目前只能从源码编译</small></h3>
-<pre class="code"><span class="k">git clone</span> https://github.com/realyin/whale-up.git
-<span class="k">cd</span> whale-up
-./scripts/install.sh        <span class="c"># 编译、装到“应用程序”并启动</span>
-./scripts/setup_voice.sh    <span class="c"># 可选：装她的二次元语音</span>
-./scripts/build_safari.sh   <span class="c"># 可选：Safari 扩展</span></pre>
-  </div>
-</section>
-
-<!-- ============ 阅见 Gist ============ -->
-<section class="project" id="yuejian">
-  <div class="wrap">
-    <div class="phead">
-      <h2>阅见 Gist</h2>
-      <span class="meta">iPhone · SwiftUI</span>
-    </div>
-    <p class="tagline">面向 iPhone 的个人深读文库。把值得认真读的中英文文章收进来，读的时候划线、批注、拆长句、问 AI，读完把划线和心得留下来。</p>
-    <blockquote>原文由你掌控，模型从不改写正文。</blockquote>
-    <div class="btns">
-      <span class="status">开发预览 · TestFlight 测试中 · 尚未上架 App Store</span>
-    </div>
-
-    <h3 class="sub">一篇文章在阅见里的一生</h3>
-    <div class="steps">
-      <div class="step"><div class="dot">收</div><h4>收进来</h4><p>分享或粘贴即读；X 帖子取正文、图片和字幕稿；截图在手机上识字。按收件箱、稍后读、在读、已读分拣。</p></div>
-      <div class="step"><div class="dot">读</div><h4>读的时候</h4><p>五种颜色划线、批注。英文长句点词查义、看整句意思、逐层拆开结构。</p></div>
-      <div class="step"><div class="dot">问</div><h4>问 AI</h4><p>任何语言的文章都能生成导读、问答、出题自测。回答会标出依据的原文。</p></div>
-      <div class="step"><div class="dot">留</div><h4>留下来</h4><p>划线每天回到“回顾”；写读后心得；读完导出 Markdown 到 Obsidian。</p></div>
-    </div>
-
-    <h3 class="sub">两个最常用的时刻<small>界面示意，不是真实截图</small></h3>
-    <div class="split">
-      <div class="mock" aria-label="长句结构拆解示意">
-        <div class="bar"><span>‹ 文库</span><span>63%</span></div>
-        <p class="read"><span class="seg subj">What makes the advice that successful people give so difficult to evaluate</span> <span class="seg verb">is</span> <span class="seg obj">that we rarely know whether the habits they attribute their success to actually caused it or merely became possible after they had already succeeded.</span></p>
-        <div class="sheet">
-          <div class="tabs"><span>句意</span><span class="on">结构</span></div>
-          <div class="keys"><span class="seg subj">主语</span><span class="seg verb">谓语</span><span class="seg obj">表语</span></div>
-          <p>先理解“难以评估的原因是……”，再比较习惯与成功的因果方向。</p>
-        </div>
-      </div>
-      <div class="mock qa" aria-label="问 AI 并标出依据示意">
-        <div class="bar"><span>导读 · <b style="color:var(--ink)">问答</b></span><span>关闭</span></div>
-        <div class="q"><span class="cite-src">“difficult to evaluate”</span>作者为什么说这类建议难以评估？</div>
-        <div class="a">
-          <div class="lbl"><span>AI · 基于整篇文章</span><em>存为批注</em></div>
-          因为我们很难分清：那些习惯是成功的原因，还是成功之后才有条件养成的。<span class="cite">1</span>
-        </div>
-        <div class="src"><span class="cite">1</span> …whether the habits they attribute their success to actually caused it or merely became possible after…</div>
-        <div class="chips"><span>解释这段</span><span>用中文概括这篇</span><span>作者的核心论证是什么？</span></div>
-      </div>
-    </div>
-    <p class="note">点回答里的角标，正文直接跳回那句原文。</p>
-
-    <h3 class="sub">你的文章只在你手里</h3>
-    <div class="split">
-      <div class="panel">
-        <h4>🔒 本机优先</h4>
-        <ul>
-          <li>文章、划线、批注和对话都存在手机上</li>
-          <li>截图识字用设备端 Vision，不上传图片</li>
-          <li>服务器不保存文章正文和对话</li>
-          <li>用自己的模型时，手机直接连服务商</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h4>🗂️ 备份与同步</h4>
-        <ul>
-          <li>整库备份成 ZIP（含图片），恢复前自动留一份</li>
-          <li>两台设备通过 iCloud 云盘同一个文件夹同步</li>
-          <li>不配置模型也能本地阅读、摘录和复习</li>
-          <li>已读文章导出 Markdown，直接进 Obsidian</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ Scope Lineage ============ -->
 <section class="project" id="scope-lineage">
@@ -506,6 +353,159 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   --target-ddl-metadata examples/metadata/target_tables \
   --out /tmp/scope-lineage
 <span class="c"># 结果在 /tmp/scope-lineage/order_channel_metrics/lineage.json 的 end_to_end_lineage 里</span></pre>
+  </div>
+</section>
+
+<!-- ============ 阅见 Gist ============ -->
+<section class="project" id="yuejian">
+  <div class="wrap">
+    <div class="phead">
+      <h2>阅见 Gist</h2>
+      <span class="meta">iPhone · SwiftUI</span>
+    </div>
+    <p class="tagline">面向 iPhone 的个人深读文库。把值得认真读的中英文文章收进来，读的时候划线、批注、拆长句、问 AI，读完把划线和心得留下来。</p>
+    <blockquote>原文由你掌控，模型从不改写正文。</blockquote>
+    <div class="btns">
+      <span class="status">开发预览 · TestFlight 测试中 · 尚未上架 App Store</span>
+    </div>
+
+    <h3 class="sub">一篇文章在阅见里的一生</h3>
+    <div class="steps">
+      <div class="step"><div class="dot">收</div><h4>收进来</h4><p>分享或粘贴即读；X 帖子取正文、图片和字幕稿；截图在手机上识字。按收件箱、稍后读、在读、已读分拣。</p></div>
+      <div class="step"><div class="dot">读</div><h4>读的时候</h4><p>五种颜色划线、批注。英文长句点词查义、看整句意思、逐层拆开结构。</p></div>
+      <div class="step"><div class="dot">问</div><h4>问 AI</h4><p>任何语言的文章都能生成导读、问答、出题自测。回答会标出依据的原文。</p></div>
+      <div class="step"><div class="dot">留</div><h4>留下来</h4><p>划线每天回到“回顾”；写读后心得；读完导出 Markdown 到 Obsidian。</p></div>
+    </div>
+
+    <h3 class="sub">两个最常用的时刻<small>界面示意，不是真实截图</small></h3>
+    <div class="split">
+      <div class="mock" aria-label="长句结构拆解示意">
+        <div class="bar"><span>‹ 文库</span><span>63%</span></div>
+        <p class="read"><span class="seg subj">What makes the advice that successful people give so difficult to evaluate</span> <span class="seg verb">is</span> <span class="seg obj">that we rarely know whether the habits they attribute their success to actually caused it or merely became possible after they had already succeeded.</span></p>
+        <div class="sheet">
+          <div class="tabs"><span>句意</span><span class="on">结构</span></div>
+          <div class="keys"><span class="seg subj">主语</span><span class="seg verb">谓语</span><span class="seg obj">表语</span></div>
+          <p>先理解“难以评估的原因是……”，再比较习惯与成功的因果方向。</p>
+        </div>
+      </div>
+      <div class="mock qa" aria-label="问 AI 并标出依据示意">
+        <div class="bar"><span>导读 · <b style="color:var(--ink)">问答</b></span><span>关闭</span></div>
+        <div class="q"><span class="cite-src">“difficult to evaluate”</span>作者为什么说这类建议难以评估？</div>
+        <div class="a">
+          <div class="lbl"><span>AI · 基于整篇文章</span><em>存为批注</em></div>
+          因为我们很难分清：那些习惯是成功的原因，还是成功之后才有条件养成的。<span class="cite">1</span>
+        </div>
+        <div class="src"><span class="cite">1</span> …whether the habits they attribute their success to actually caused it or merely became possible after…</div>
+        <div class="chips"><span>解释这段</span><span>用中文概括这篇</span><span>作者的核心论证是什么？</span></div>
+      </div>
+    </div>
+    <p class="note">点回答里的角标，正文直接跳回那句原文。</p>
+
+    <h3 class="sub">你的文章只在你手里</h3>
+    <div class="split">
+      <div class="panel">
+        <h4>🔒 本机优先</h4>
+        <ul>
+          <li>文章、划线、批注和对话都存在手机上</li>
+          <li>截图识字用设备端 Vision，不上传图片</li>
+          <li>服务器不保存文章正文和对话</li>
+          <li>用自己的模型时，手机直接连服务商</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>🗂️ 备份与同步</h4>
+        <ul>
+          <li>整库备份成 ZIP（含图片），恢复前自动留一份</li>
+          <li>两台设备通过 iCloud 云盘同一个文件夹同步</li>
+          <li>不配置模型也能本地阅读、摘录和复习</li>
+          <li>已读文章导出 Markdown，直接进 Obsidian</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WhaleUp ============ -->
+<section class="project" id="whaleup">
+  <div class="wrap">
+    <div class="phead">
+      <h2>鲸醒 WhaleUp</h2>
+      <span class="meta">macOS 13+ · iPhone · MIT</span>
+    </div>
+    <p class="tagline">一条住在 Mac 屏幕右下角、会施法的大肥鱼。平时陪着你；发现你刷短视频、刷没营养的内容太久了，就冒出来劝你。</p>
+    <blockquote>凌晨两点，你：“再刷最后一个。”<br>她：“……你已经刷了 47 分钟了哦。”</blockquote>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/realyin/whale-up">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        在 GitHub 上看源码
+      </a>
+      <a class="btn" href="#whaleup-install">怎么安装</a>
+    </div>
+
+    <figure class="hero-media">
+      <img src="assets/whaleup/hero.gif" width="720" height="405" alt="鲸醒的大肥鱼飞到浏览器上挥魔杖，把网页关掉">
+    </figure>
+    <p class="caption">她飞到浏览器右上角挥魔杖，“砰”地把网页关掉，再飞回来。</p>
+
+    <h3 class="sub">她会做什么</h3>
+    <div class="features">
+      <div class="feat"><div class="ico">⏱️</div><h4>记账</h4><p>每个网站、每个 App 每天用了多久。一天从凌晨 4 点开始算，熬夜刷到凌晨也记在当天。</p></div>
+      <div class="feat"><div class="ico">🥦</div><h4>分得清有没有营养</h4><p>接上 DeepSeek、Claude、OpenAI 兼容接口或本机 Ollama（用你自己的 Key），学习时不打扰，刷没营养的才管。</p></div>
+      <div class="feat"><div class="ico">💬</div><h4>逐级劝导</h4><p>劝导文案会根据你正在看的内容来写，越劝越认真。不听劝？那就到下一级。</p></div>
+      <div class="feat"><div class="ico">🪄</div><h4>强制关闭</h4><p>给抖音、B 站这类网站设每天的总时长，刷满就关，当天再打开也关。想放松限制，得手打一串 20 位随机码。</p></div>
+      <div class="feat"><div class="ico">📓</div><h4>日结与周复盘</h4><p>每天写一段小结、每周写一篇复盘，可以直接写进 Obsidian。</p></div>
+      <div class="feat"><div class="ico">🍚</div><h4>陪着你</h4><p>饭点捧着大碗米饭开吃，坐久了伸懒腰，你离开就睡着。右键点她，功能会围着她转一圈。</p></div>
+    </div>
+
+    <h3 class="sub">从提醒到施法，一共四级<small>默认连续刷满 20 分钟开始提醒，夜里 23:00 到 6:00 只要 5 分钟</small></h3>
+    <div class="steps">
+      <div class="step"><div class="dot">1</div><h4>气泡提醒</h4><p>在她头顶的气泡里说，用二次元少女音读出来。</p></div>
+      <div class="step"><div class="dot">2</div><h4>倒计时</h4><p>“再刷 5 分钟”可以，5 分钟后语气会更认真。</p></div>
+      <div class="step"><div class="dot">3</div><h4>问你为什么在刷</h4><p>写下理由。这些原因会进到趋势和复盘里。</p></div>
+      <div class="step"><div class="dot">4</div><h4>施法关闭</h4><p>只关当前这一页，浏览器和其他标签页都不动。</p></div>
+    </div>
+    <p class="note">觉得她关错了？可以点“我需要看这个”跟她讲道理，说服了她就放行这一条。</p>
+
+    <h3 class="sub">看看界面</h3>
+    <div class="shots">
+      <figure class="shot">
+        <img src="assets/whaleup/ring.png" width="1000" height="760" alt="右键点大肥鱼，功能按钮围成一圈：动作、施魔法、今天、加入名单、暂停 1 小时、更多" loading="lazy">
+        <figcaption>右键点她：动作、施魔法、今天、加入名单……顶上的缎带是今天的概况</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/whaleup/today.png" width="1300" height="911" alt="今天页：一句话小结、全天色带、有营养和没营养网站的时长" loading="lazy">
+        <figcaption>“今天”页：教练的一句话小结、0–24 点色带、时间花在了哪</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub">数据留在你的电脑上</h3>
+    <div class="split">
+      <div class="panel">
+        <h4>🔒 隐私</h4>
+        <ul>
+          <li>时长统计和浏览记录都只存在本机</li>
+          <li>银行、支付、邮箱、医疗、政务这类网站默认连标题都不记</li>
+          <li>发给大模型的只有判断需要的字段，API Key 存在系统钥匙串里</li>
+          <li>可以按天、按网站删除记录</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>📱 也有 iPhone 版</h4>
+        <ul>
+          <li>免费 Apple 账号就能装</li>
+          <li>用快捷指令自动化加 Safari 扩展来实现</li>
+          <li>Mac 上另有 Chrome / Safari 扩展，用来记录看过的内容</li>
+          <li>宣传短片用 Remotion 写成，源码在仓库里</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub" id="whaleup-install">安装<small>需要 macOS 13 以上和 Xcode（或 Swift 6 工具链），目前只能从源码编译</small></h3>
+<pre class="code"><span class="k">git clone</span> https://github.com/realyin/whale-up.git
+<span class="k">cd</span> whale-up
+./scripts/install.sh        <span class="c"># 编译、装到“应用程序”并启动</span>
+./scripts/setup_voice.sh    <span class="c"># 可选：装她的二次元语音</span>
+./scripts/build_safari.sh   <span class="c"># 可选：Safari 扩展</span></pre>
   </div>
 </section>
 

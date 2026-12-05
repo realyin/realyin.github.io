@@ -2,9 +2,9 @@
 
 个人作品主页，介绍：
 
-- [鲸醒 WhaleUp](https://github.com/realyin/whale-up)
-- [阅见 Gist](https://github.com/realyin/yuejian-reader)（仓库目前私有，页面上暂不放链接）
 - [Scope Lineage](https://github.com/realyin/scope-lineage)
+- [阅见 Gist](https://github.com/realyin/yuejian-reader)（仓库目前私有，页面上暂不放链接）
+- [鲸醒 WhaleUp](https://github.com/realyin/whale-up)
 
 纯静态页面（`index.html` + `assets/`），没有构建步骤，由 GitHub Pages 直接托管。
 
