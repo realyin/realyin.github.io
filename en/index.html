@@ -3,84 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>realyin · Projects</title>
-<meta name="description" content="What realyin is building: Scope Lineage (traceable facts from Spark/Hive SQL), Yuejian Gist (an iPhone library for deep reading) and WhaleUp (a spell-casting desktop pet that gets you off short videos).">
-<meta property="og:title" content="realyin · Projects">
-<meta property="og:description" content="Scope Lineage · Yuejian Gist · WhaleUp">
-<meta property="og:image" content="../assets/whaleup/ring.png">
+<title>realyin · three tools</title>
+<meta name="description" content="Three tools, each answering one question: how was this number calculated (Scope Lineage)? What is this sentence actually saying (Yuejian Gist)? Where did my time go (WhaleUp)?">
+<meta property="og:title" content="realyin · three tools">
+<meta property="og:description" content="How was this number calculated? What is this sentence actually saying? Where did my time go?">
+<meta property="og:image" content="https://realyin.github.io/assets/whaleup/ring.png">
+<meta name="theme-color" content="#14213d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐋</text></svg>">
+<link rel="alternate" hreflang="zh-CN" href="https://realyin.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;900&family=Noto+Serif+SC:wght@600;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="alternate" hreflang="zh-CN" href="../">
-<style>
-  :root { --serif: Georgia, "Times New Roman", "Songti SC", serif; }
-  .intro h1, .phead h2 { letter-spacing: -0.01em; }
-  .zh { font-family: var(--sans); font-size: .8em; color: var(--ink-3); font-weight: 400; }
-</style>
+<style>:root { --serif: "Noto Serif", "Noto Serif SC", Georgia, serif; } .qs .q { letter-spacing: -.02em; font-size: clamp(30px, 5.1vw, 64px); } .panel .meaning { font-weight: 400; font-family: Georgia, serif; }</style>
+<script defer src="../assets/site.js"></script>
 </head>
 <body>
 
-<nav>
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">realyin</a>
-    <div class="links">
-      <a href="#scope-lineage"><span class="hide-sm">Scope </span>Lineage</a>
-      <a href="#yuejian">Yuejian</a>
-      <a href="#whaleup">WhaleUp</a>
-      <a class="hide-sm" href="https://github.com/realyin">GitHub</a>
-      <a class="lang" href="../" lang="zh-CN" hreflang="zh-CN">中文</a>
-    </div>
-  </div>
-</nav>
-
-<header class="intro" id="top">
-  <div class="wrap">
-    <p class="eyebrow">Projects · realyin</p>
-    <h1>Things I'm building</h1>
-    <p class="lead">A lineage analyzer that breaks complex SQL into verifiable facts, an iPhone library that helps you read articles properly, and a desktop pet that lives in the corner of your Mac and talks you out of endless short videos.</p>
-    <div class="cards">
-      <a class="pcard" href="#scope-lineage">
-        <span class="tag">Python · Spark/Hive SQL · Data lineage</span>
-        <h3>🧬 Scope Lineage</h3>
-        <p>Turn Spark/Hive SQL into structured, traceable facts for Agents, RAG and AI knowledge bases.</p>
-        <div class="go">Read more →</div>
-      </a>
-      <a class="pcard" href="#yuejian">
-        <span class="tag">iPhone · SwiftUI · In TestFlight</span>
-        <h3>📖 Yuejian Gist</h3>
-        <p>A personal library for deep reading. Highlight, annotate, untangle long sentences, ask AI — every answer points back to the source text.</p>
-        <div class="go">Read more →</div>
-      </a>
-      <a class="pcard" href="#whaleup">
-        <span class="tag">macOS · iPhone · Swift</span>
-        <h3>🐋 WhaleUp</h3>
-        <p>A spell-casting whale girl. Scroll too long and she nudges you; ignore her and she flies onto your browser and closes the tab.</p>
-        <div class="go">Read more →</div>
-      </a>
-    </div>
+    <a class="me" href="#">realyin</a>
+    <nav aria-label="Page">
+      <a class="opt" href="#lineage">Scope Lineage</a>
+      <a class="opt" href="#reader">Yuejian</a>
+      <a class="opt" href="#whale">WhaleUp</a>
+      <a href="../" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <a href="https://github.com/realyin">GitHub</a>
+    </nav>
   </div>
 </header>
 
-<!-- ============ Scope Lineage ============ -->
-<section class="project" id="scope-lineage">
+<main>
+
+<section class="hero">
   <div class="wrap">
-    <div class="phead">
-      <h2>Scope Lineage</h2>
-      <span class="meta">Python 3.10–3.12 · Apache-2.0</span>
-    </div>
-    <p class="tagline">Turn Spark/Hive SQL into structured, traceable facts for Agents, RAG, search and AI knowledge bases.</p>
-    <blockquote>Table lineage tells you where data comes from. Scope Lineage tells you how it became what it is.</blockquote>
-    <div class="btns">
-      <a class="btn primary" href="https://github.com/realyin/scope-lineage">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        View on GitHub
-      </a>
-      <a class="btn" href="https://github.com/realyin/scope-lineage/blob/main/docs/en/lineage-json.md">The lineage.json contract</a>
-    </div>
+    <p class="who">I'm realyin. These are the three tools I'm building — each one answers a single question.</p>
+    <ol class="qs">
+      <li><a href="#lineage">
+        <span class="q"><span>How was this number</span><span>calculated?</span></span>
+        <span class="ans"><b>Scope Lineage</b><small>Turns Spark/Hive SQL into column history you can check</small></span>
+      </a></li>
+      <li><a href="#reader">
+        <span class="q"><span>What is this sentence</span><span>actually saying?</span></span>
+        <span class="ans"><b>Yuejian Gist</b><small>A deep-reading library for iPhone, now in TestFlight</small></span>
+      </a></li>
+      <li><a href="#whale">
+        <span class="q"><span>Where did</span><span>my time go?</span></span>
+        <span class="ans"><b>WhaleUp</b><small>A spell-casting desktop pet that gets you off short videos</small></span>
+      </a></li>
+    </ol>
+  </div>
+</section>
 
-    <p class="tagline" style="margin-top:40px;font-size:16px">It is an offline static analyzer — no Spark cluster, database credentials or LLM required. CTEs, subqueries, field expressions, JOINs, filters, aggregates, windows, and whatever it <em>cannot</em> prove are all preserved as versioned <code>lineage.json</code> and <code>diagnostics.json</code> artifacts.</p>
+<!-- ======================= Scope Lineage ======================= -->
+<section class="proj" id="lineage" aria-labelledby="h-lineage">
+  <div class="wrap">
+    <p class="ask">How was this number calculated?</p>
+    <h2 id="h-lineage">Scope Lineage</h2>
+    <p class="lead">When a column in a report looks wrong, you need to know which tables it came from, which CTEs and JOINs it passed through, and where it got aggregated. Scope Lineage reads your Spark/Hive SQL and writes each column's history as <em>JSON you can verify line by line</em> — so an AI can answer from evidence instead of guessing from hundreds of lines of SQL.</p>
 
-    <h3 class="sub">An example<small>Two source tables normalized through a UNION ALL CTE, then aggregated</small></h3>
-<pre class="code"><span class="k">WITH</span> normalized_orders <span class="k">AS</span> (
+    <div class="lab">
+      <div class="lab-head">
+        <span class="hint">Pick a target column to see where it came from:</span>
+        <div class="pick" role="group" aria-label="Target column">
+          <button type="button" data-col="paid_amount">paid_amount</button>
+          <button type="button" data-col="order_channel">order_channel</button>
+        </div>
+      </div>
+      <div class="graph" data-edges="app>cte:paid_amount;web>cte:paid_amount;lit>cte:order_channel;cte>agg:paid_amount;cte>grp:order_channel;agg>t1:paid_amount;grp>t2:order_channel">
+        <svg class="edges" aria-hidden="true"></svg>
+        <div class="gcol">
+          <span class="cap">Sources</span>
+          <div class="node" data-id="app" data-cols="paid_amount"><span class="k">ods.app_order</span>pay_amount, pay_status</div>
+          <div class="node" data-id="web" data-cols="paid_amount"><span class="k">ods.web_order</span>order_amount, order_status</div>
+          <div class="node lit" data-id="lit" data-cols="order_channel"><span class="k">Literals, not columns</span>'APP' / 'WEB'</div>
+        </div>
+        <div class="gcol">
+          <span class="cap">Intermediate</span>
+          <div class="node" data-id="cte" data-cols="paid_amount order_channel"><span class="k">CTE</span>normalized_orders<br>UNION ALL</div>
+        </div>
+        <div class="gcol">
+          <span class="cap">Transform</span>
+          <div class="node" data-id="agg" data-cols="paid_amount"><span class="k">Aggregate, grain changed</span>SUM(CASE WHEN pay_status = 'PAID' …)</div>
+          <div class="node" data-id="grp" data-cols="order_channel"><span class="k">Group key</span>GROUP BY order_channel</div>
+        </div>
+        <div class="gcol">
+          <span class="cap">Target mart.order_channel_metrics</span>
+          <div class="node tgt" data-id="t1" data-cols="paid_amount"><span class="k">Target column</span>paid_amount</div>
+          <div class="node tgt" data-id="t2" data-cols="order_channel"><span class="k">Target column</span>order_channel</div>
+        </div>
+      </div>
+      <div class="read-out">
+        <div class="say">
+          <p data-for="paid_amount"><b>paid_amount</b> reads a differently named column in each UNION branch: APP orders read pay_amount, WEB orders read order_amount. Both branches are traced to physical tables, the expression is kept verbatim, and the step is marked as an aggregate.</p>
+          <p data-for="order_channel"><b>order_channel</b> isn't read from any table — each branch hard-codes a literal. SQLLineage 1.5.8 reports it as coming from normalized_orders.order_channel, a column that doesn't exist. Scope Lineage records it as a generated value.</p>
+        </div>
+<pre data-for="paid_amount">"column": "paid_amount",
+"transform": <span class="hl">"AGGREGATE"</span>,
+"physical_sources": [
+  {"table": "ods.app_order", "column": <span class="hl">"pay_amount"</span>},
+  {"table": "ods.web_order", "column": <span class="hl">"order_amount"</span>},
+  {"table": "ods.app_order", "column": "pay_status"},
+  {"table": "ods.web_order", "column": "order_status"}
+],
+"trace_complete": true</pre>
+<pre data-for="order_channel">"column": "order_channel",
+"source_kind": <span class="hl">"generated"</span>,
+"physical_sources": [],
+"generated_sources": [
+  {"source_type": <span class="hl">"CONSTANT"</span>, "value": "'APP'"},
+  {"source_type": <span class="hl">"CONSTANT"</span>, "value": "'WEB'"}
+]</pre>
+      </div>
+    </div>
+    <p class="demo-note">JSON excerpted from real lineage.json output, with some fields removed for readability.</p>
+
+    <details class="sql">
+      <summary>Show the SQL</summary>
+<pre><span class="k">WITH</span> normalized_orders <span class="k">AS</span> (
   <span class="k">SELECT</span> pay_amount, pay_status, <span class="s">'APP'</span> <span class="k">AS</span> order_channel
   <span class="k">FROM</span> ods.app_order
   <span class="k">UNION ALL</span>
@@ -91,225 +131,134 @@
        <span class="k">SUM</span>(<span class="k">CASE WHEN</span> pay_status = <span class="s">'PAID'</span> <span class="k">THEN</span> pay_amount <span class="k">ELSE</span> 0 <span class="k">END</span>) <span class="k">AS</span> paid_amount
 <span class="k">FROM</span> normalized_orders
 <span class="k">GROUP BY</span> order_channel;</pre>
+    </details>
 
-    <div class="lineage" style="margin-top:16px">
-      <div class="flow" role="img" aria-label="Column lineage: two source amount columns and two literals flow through the CTE normalized_orders, then an aggregate, into the target column paid_amount">
-        <div class="col">
-          <div class="node"><b>SOURCE COLUMN</b>ods.app_order.pay_amount</div>
-          <div class="node"><b>SOURCE COLUMN</b>ods.web_order.order_amount</div>
-          <div class="node lit"><b>LITERAL, NOT A COLUMN</b>'APP' / 'WEB'</div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="col"><div class="node cte"><b>CTE</b>normalized_orders<br>UNION ALL</div></div>
-        <div class="arrow">→</div>
-        <div class="col"><div class="node root"><b>AGGREGATE · GRAIN CHANGED</b>SUM(CASE WHEN pay_status = 'PAID' …)</div></div>
-        <div class="arrow">→</div>
-        <div class="col"><div class="node tgt"><b>TARGET COLUMN</b>mart.order_channel_metrics.paid_amount</div></div>
-      </div>
-      <div class="legend"><span>Traced to a physical column</span><span class="l-lit">Generated value</span></div>
+    <div class="points">
+      <div><h4>No cluster needed</h4><p>Offline static analysis. No Spark cluster, no database credentials, no LLM calls.</p></div>
+      <div><h4>Says what it can't prove</h4><p>Parse failures, ambiguity and missing metadata all go into diagnostics.json. Guesses are never presented as facts.</p></div>
+      <div><h4>Built for AI on top</h4><p>The output is a versioned JSON contract. Agents, RAG and knowledge graphs can cite a specific scope, expression and source column.</p></div>
     </div>
 
-    <div class="callouts">
-      <div class="panel">
-        <h4><code>order_channel</code> is a literal, not a column</h4>
-        <p style="margin:0;color:var(--ink-2);font-size:14.5px">SQLLineage 1.5.8 reports it as coming from <code>normalized_orders.order_channel</code> — a column that does not exist. Scope Lineage records it as <code>generated</code>, from two <code>CONSTANT</code> sources: <code>'APP'</code> and <code>'WEB'</code>.</p>
-      </div>
-      <div class="panel">
-        <h4><code>paid_amount</code> reads a differently named column in each branch</h4>
-        <p style="margin:0;color:var(--ink-2);font-size:14.5px">The expression is kept verbatim, and each branch resolves to its own physical column — <code>ods.app_order.pay_amount</code> and <code>ods.web_order.order_amount</code> — tagged <code>AGGREGATE</code> with <code>trace_complete: true</code>.</p>
-      </div>
-    </div>
-
-    <h3 class="sub">Compared with SQLLineage<small>On a plain CTE-and-JOIN task both tools return the same sources; the difference is the evidence attached to each edge</small></h3>
-    <div class="tablewrap">
-      <table class="cmp">
-        <thead><tr><th></th><th>SQLLineage 1.5.8 <code>-l column</code></th><th>Scope Lineage</th></tr></thead>
-        <tbody>
-          <tr><td>CTE / JOIN column lineage</td><td>Resolved</td><td>The same sources — the two agree</td></tr>
-          <tr><td>Literal projections</td><td>Reported as a column that does not exist</td><td class="win"><code>CONSTANT</code> under <code>generated_sources</code></td></tr>
-          <tr><td>UNION branch to physical table</td><td>Stops at the CTE for some columns</td><td class="win">Resolved per branch</td></tr>
-          <tr><td><code>SELECT *</code> with schema metadata</td><td><code>mart.t.* &lt;- ods.s.*</code></td><td class="win">Expanded to concrete columns</td></tr>
-          <tr><td>Transform type and expression</td><td>Not reported</td><td class="win"><code>DIRECT</code> / <code>EXPRESSION</code> / <code>AGGREGATE</code> / <code>CONDITIONAL</code> plus SQL</td></tr>
-          <tr><td>Multi-statement scripts</td><td>Merged into one result</td><td class="win">One lineage entry per write statement</td></tr>
-          <tr><td>What could not be proven</td><td>Not reported</td><td class="win"><code>diagnostics.json</code></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 class="sub">Three layers, each with its own remit<small>Structure and verification only — it never invents business meaning</small></h3>
-    <div class="layers">
-      <div class="layer"><div class="n">01</div><h4>Fact engine</h4><p>SQL and task ingestion, scope parsing, column-level lineage, task state and diagnostics — the versioned contract itself.</p><div class="mods">scope · metadata · contract · serialize</div></div>
-      <div class="layer"><div class="n">02</div><h4>Derived views</h4><p>Documents computed deterministically from the contract: mappings, task semantic skeletons, table cards, glossary.</p><div class="mods">render</div></div>
-      <div class="layer"><div class="n">03</div><h4>Knowledge-production support</h4><p>Concept catalog, table-semantics packets and checks, confirmation write-back, acceptance question sets.</p><div class="mods">catalog · semantics · questions</div></div>
-    </div>
-
-    <h3 class="sub">Try it</h3>
-<pre class="code"><span class="k">scope-lineage parse</span> \
-  --sql-file examples/sql/order_channel_metrics.sql \
-  --schema examples/metadata/schema_info.json \
-  --target-ddl-metadata examples/metadata/target_tables \
-  --out /tmp/scope-lineage
-<span class="c"># then read end_to_end_lineage in /tmp/scope-lineage/order_channel_metrics/lineage.json</span></pre>
-  </div>
-</section>
-
-<!-- ============ Yuejian Gist ============ -->
-<section class="project" id="yuejian">
-  <div class="wrap">
-    <div class="phead">
-      <h2>Yuejian Gist <span class="zh">阅见</span></h2>
-      <span class="meta">iPhone · SwiftUI</span>
-    </div>
-    <p class="tagline">A personal library for deep reading on iPhone. Save the Chinese and English articles worth reading carefully; highlight, annotate, untangle long sentences and ask AI as you read; keep your highlights and notes when you're done.</p>
-    <blockquote>The original text stays yours. The model never rewrites it.</blockquote>
-    <div class="btns">
-      <span class="status">Developer preview · In TestFlight · Not yet on the App Store</span>
-    </div>
-
-    <h3 class="sub">The life of an article</h3>
-    <div class="steps">
-      <div class="step"><div class="dot">1</div><h4>Save</h4><p>Share or paste to read. X posts come with text, images and caption transcripts; screenshots are OCR'd on device. Triage into Inbox, Later, Reading and Done.</p></div>
-      <div class="step"><div class="dot">2</div><h4>Read</h4><p>Highlight in five colors and annotate. In English text, tap a word to look it up, see what a sentence means, or break it down layer by layer.</p></div>
-      <div class="step"><div class="dot">3</div><h4>Ask</h4><p>Generate a reading guide, ask questions, or quiz yourself — in any language. Answers cite the passage they rely on.</p></div>
-      <div class="step"><div class="dot">4</div><h4>Keep</h4><p>Highlights come back daily in Review. Write your own takeaways. Export finished articles as Markdown to Obsidian.</p></div>
-    </div>
-
-    <h3 class="sub">Two moments you'll use most<small>Illustrations, not real screenshots</small></h3>
-    <div class="split">
-      <div class="mock" aria-label="Illustration: breaking down a long sentence">
-        <div class="bar"><span>‹ Library</span><span>63%</span></div>
-        <p class="read"><span class="seg subj">What makes the advice that successful people give so difficult to evaluate</span> <span class="seg verb">is</span> <span class="seg obj">that we rarely know whether the habits they attribute their success to actually caused it or merely became possible after they had already succeeded.</span></p>
-        <div class="sheet">
-          <div class="tabs"><span>Meaning</span><span class="on">Structure</span></div>
-          <div class="keys"><span class="seg subj">Subject</span><span class="seg verb">Verb</span><span class="seg obj">Complement</span></div>
-          <p>First grasp “the reason it's hard to evaluate is…”, then weigh which way cause and effect run between habits and success.</p>
-        </div>
-      </div>
-      <div class="mock qa" aria-label="Illustration: asking AI with cited sources">
-        <div class="bar"><span>Guide · <b style="color:var(--ink)">Ask</b></span><span>Close</span></div>
-        <div class="q"><span class="cite-src">“difficult to evaluate”</span>Why does the author say this advice is hard to evaluate?</div>
-        <div class="a">
-          <div class="lbl"><span>AI · whole article</span><em>Save as note</em></div>
-          Because we can't tell whether those habits caused the success, or only became possible after it.<span class="cite">1</span>
-        </div>
-        <div class="src"><span class="cite">1</span> …whether the habits they attribute their success to actually caused it or merely became possible after…</div>
-        <div class="chips"><span>Explain this passage</span><span>Summarize in Chinese</span><span>What's the core argument?</span></div>
-      </div>
-    </div>
-    <p class="note">Tap a citation and the reader jumps straight back to that sentence.</p>
-
-    <h3 class="sub">Your articles stay with you</h3>
-    <div class="split">
-      <div class="panel">
-        <h4>🔒 Local first</h4>
-        <ul>
-          <li>Articles, highlights, notes and conversations live on your phone</li>
-          <li>Screenshot OCR runs on device with Vision; images are never uploaded</li>
-          <li>The server keeps neither article text nor conversations</li>
-          <li>Bring your own model and the phone talks to the provider directly</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h4>🗂️ Backup &amp; sync</h4>
-        <ul>
-          <li>Full-library ZIP backup (images included), with an automatic copy before restore</li>
-          <li>Sync two devices through a shared iCloud Drive folder</li>
-          <li>Read, excerpt and review locally even without a model configured</li>
-          <li>Finished articles export as Markdown, straight into Obsidian</li>
-        </ul>
-      </div>
+    <div class="links">
+      <a class="btn" href="https://github.com/realyin/scope-lineage">View on GitHub</a>
+      <a href="https://github.com/realyin/scope-lineage/blob/main/docs/en/lineage-json.md">Read the lineage.json contract</a>
     </div>
   </div>
 </section>
 
-<!-- ============ WhaleUp ============ -->
-<section class="project" id="whaleup">
+<!-- ======================= Yuejian Gist ======================= -->
+<section class="proj" id="reader" aria-labelledby="h-reader">
   <div class="wrap">
-    <div class="phead">
-      <h2>WhaleUp <span class="zh">鲸醒</span></h2>
-      <span class="meta">macOS 13+ · iPhone · MIT</span>
+    <p class="ask">What is this sentence actually saying?</p>
+    <h2 id="h-reader">Yuejian<span class="alt">Gist</span></h2>
+    <p class="lead">You save plenty of articles and finish few; when you do finish one, it's hard to say what it argued. Yuejian is a deep-reading library for iPhone: share a link and start reading, untangle the sentences that lose you, and ask questions — every answer marks the passage it relies on, one tap away.</p>
+
+    <div class="reader-stage" data-mode="read">
+      <div class="page">
+        <p class="src">The Quiet Work of Understanding</p>
+        <p class="txt"><span class="dim">Advice from successful people is everywhere. </span><span class="seg s" data-cite="1">What makes the advice that successful people give so difficult to evaluate</span> <span class="seg v">is</span> <span class="seg o" data-cite="2">that we rarely know whether the habits they attribute their success to actually caused it or merely became possible after they had already succeeded.</span></p>
+        <div class="tools" role="group" aria-label="Reading tools">
+          <button type="button" data-mode="read">Just read</button>
+          <button type="button" data-mode="meaning">Meaning</button>
+          <button type="button" data-mode="structure">Structure</button>
+          <button type="button" data-mode="ask">Ask</button>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <p class="idle" data-for="read">When a sentence won't fit in one breath, try the buttons below it.</p>
+        <div data-for="meaning">
+          <h3>Meaning</h3>
+          <p class="meaning">Advice from successful people is hard to judge because we seldom know whether the habits they credit caused their success, or only became possible once they'd already succeeded.</p>
+        </div>
+        <div data-for="structure">
+          <h3>Structure</h3>
+          <div class="legend"><span class="s">Subject</span><span class="v">Verb</span><span class="o">Complement</span></div>
+          <p>The backbone is just three parts: “what makes the advice hard to evaluate” + is + “that we rarely know…”.</p>
+          <p>Grab “the reason it's hard to evaluate is…” first, then see that the second half weighs which way cause and effect run.</p>
+        </div>
+        <div data-for="ask" class="chat">
+          <p class="me">Why does the author say this advice is hard to evaluate?</p>
+          <div class="ai"><small>Based on the whole article</small>Because we can't tell whether those habits caused the success, or only came after it.<button type="button" class="cite" data-target="2" aria-label="Jump to the source passage">1</button></div>
+          <p class="idle" style="margin-top:16px">Tap citation 1 and the passage it relies on lights up.</p>
+        </div>
+      </div>
     </div>
-    <p class="tagline">A spell-casting whale girl who lives in the bottom-right corner of your Mac. Most of the time she just keeps you company; when you've been scrolling short videos or junk content for too long, she pops up to talk you out of it.</p>
-    <blockquote>2 a.m. You: “Just one more.”<br>Her: “…You've been at it for 47 minutes, you know.”</blockquote>
-    <div class="btns">
-      <a class="btn primary" href="https://github.com/realyin/whale-up">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        View on GitHub
-      </a>
-      <a class="btn" href="#whaleup-install">How to install</a>
+    <p class="demo-note">An illustration, rebuilt from the app's real features.</p>
+
+    <div class="points">
+      <div><h4>Saves almost anything</h4><p>Web pages, X posts (with images and caption transcripts), even screenshots — text is recognized on the phone and images never leave it.</p></div>
+      <div><h4>Keeps what you read</h4><p>Five highlight colors, notes and your own takeaways. Highlights come back daily in Review; finished articles export as Markdown to Obsidian.</p></div>
+      <div><h4>The text stays yours</h4><p>The model never rewrites the article. Articles, notes and conversations live on your phone; the server keeps no article text.</p></div>
+    </div>
+    <span class="status">In TestFlight now, not yet on the App Store</span>
+  </div>
+</section>
+
+<!-- ======================= WhaleUp ======================= -->
+<section class="proj" id="whale" aria-labelledby="h-whale">
+  <div class="wrap">
+    <p class="ask">Where did my time go?</p>
+    <h2 id="h-whale">WhaleUp<span class="alt">鲸醒</span></h2>
+    <p class="lead">Time never moves faster than when you're scrolling short videos. WhaleUp is a whale girl who lives in the corner of your Mac. She keeps track of how long you spend on every site, talks you out of it when you've scrolled too long — and if you won't listen, she flies onto your browser, waves her wand, and closes the page.</p>
+
+    <div class="stage">
+      <figure>
+        <img src="../assets/whaleup/hero.gif" width="720" height="405" alt="The whale girl flies to the top-right of the browser, waves her wand and closes the page">
+      </figure>
+      <div class="sim">
+        <label class="mins" for="mins">Drag to try it. You've been scrolling for</label>
+        <output for="mins"><span class="n">0</span><small>minutes</small></output>
+        <input id="mins" type="range" min="0" max="40" step="1" value="0">
+        <div class="ladder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="her" aria-live="polite">
+          <div data-level="0"><p class="lv">Not yet</p><p class="line">She naps in the corner of your screen, yawning now and then.</p></div>
+          <div data-level="1" hidden><p class="lv">Level 1: a bubble</p><p class="line">“You've been at this a while. Want to take a break?”</p></div>
+          <div data-level="2" hidden><p class="lv">Level 2: a countdown</p><p class="line">“That was your five more minutes. I mean it this time.”</p></div>
+          <div data-level="3" hidden><p class="lv">Level 3: she asks why</p><p class="line">“First tell me — why are you scrolling?” You write a reason before you can go on.</p></div>
+          <div data-level="4" hidden><p class="lv">Level 4: the spell</p><p class="line">She flies to the top-right of your browser and waves her wand. Poof — that page is closed. Your other tabs are untouched.</p></div>
+        </div>
+        <label class="night"><input type="checkbox"> It's late at night (11 p.m.–6 a.m.: reminders start after 5 minutes)</label>
+      </div>
+    </div>
+    <p class="demo-note">An illustration. Her real reminders are written by an LLM around what you're watching.</p>
+
+    <div class="points">
+      <div><h4>Knows junk from substance</h4><p>Plug in your own model key. Tutorials and documentaries are left alone; only junk gets flagged.</p></div>
+      <div><h4>Actually closes it</h4><p>Set a daily budget for sites like Douyin or Bilibili. Hit it and the page closes — all day. Loosening limits means hand-typing a 20-character code.</p></div>
+      <div><h4>Data stays on your Mac</h4><p>Banking, payment and email sites aren't even title-logged. Daily summaries and weekly reviews can go straight into Obsidian.</p></div>
     </div>
 
-    <figure class="hero-media">
-      <img src="../assets/whaleup/hero.gif" width="720" height="405" alt="The whale girl flies onto the browser, waves her wand and closes the page">
-    </figure>
-    <p class="caption">She flies to the top-right of your browser, waves her wand, and — poof — the page is gone.</p>
-
-    <h3 class="sub">What she does</h3>
-    <div class="features">
-      <div class="feat"><div class="ico">⏱️</div><h4>Keeps the books</h4><p>How long you spent on every site and app each day. A day starts at 4 a.m., so a late-night binge counts toward the day it began.</p></div>
-      <div class="feat"><div class="ico">🥦</div><h4>Knows junk from substance</h4><p>Hook up DeepSeek, Claude, any OpenAI-compatible API or local Ollama (your own key). Learning is left alone; only junk gets flagged.</p></div>
-      <div class="feat"><div class="ico">💬</div><h4>Escalates gently</h4><p>Her nudges are written around whatever you're watching, and get more serious each time. Still not listening? On to the next level.</p></div>
-      <div class="feat"><div class="ico">🪄</div><h4>Force close</h4><p>Set a daily budget for sites like Douyin or Bilibili. Hit it and the page closes — and keeps closing for the rest of the day. Loosening limits means hand-typing a 20-character code.</p></div>
-      <div class="feat"><div class="ico">📓</div><h4>Daily &amp; weekly reviews</h4><p>A short summary every day and a review every week, written straight into Obsidian if you like.</p></div>
-      <div class="feat"><div class="ico">🍚</div><h4>Keeps you company</h4><p>She eats a big bowl of rice at mealtimes, stretches when you've sat too long, and dozes off when you step away. Right-click her and her features ring around her.</p></div>
-    </div>
-
-    <h3 class="sub">From a nudge to a spell, in four levels<small>Reminders start after 20 straight minutes by default — only 5 between 11 p.m. and 6 a.m.</small></h3>
-    <div class="steps">
-      <div class="step"><div class="dot">1</div><h4>Speech bubble</h4><p>She says it in a bubble above her head, read aloud in an anime-girl voice.</p></div>
-      <div class="step"><div class="dot">2</div><h4>Countdown</h4><p>“Five more minutes” is fine — but she'll sound more serious when they're up.</p></div>
-      <div class="step"><div class="dot">3</div><h4>Asks why</h4><p>Write down your reason. Those reasons feed into trends and reviews.</p></div>
-      <div class="step"><div class="dot">4</div><h4>Casts the spell</h4><p>Closes only the current page — your browser and other tabs stay untouched.</p></div>
-    </div>
-    <p class="note">Think she got it wrong? Tap “I need to see this” and argue your case. Convince her and that one is let through.</p>
-
-    <h3 class="sub">A look at the UI<small>The app itself is in Chinese</small></h3>
     <div class="shots">
-      <figure class="shot">
+      <figure>
         <img src="../assets/whaleup/ring.png" width="1000" height="760" alt="Right-click the whale girl and her actions form a ring around her" loading="lazy">
-        <figcaption>Right-click her: actions, cast a spell, today, add to list… The ribbon on top sums up your day</figcaption>
+        <figcaption>Right-click her and her features ring around her. (The app is in Chinese.)</figcaption>
       </figure>
-      <figure class="shot">
+      <figure>
         <img src="../assets/whaleup/today.png" width="1300" height="911" alt="The Today page: a one-line summary, a 24-hour color band, and time per site" loading="lazy">
-        <figcaption>The Today page: a coach's one-liner, a 24-hour color band, and where your time went</figcaption>
+        <figcaption>The Today page: a one-line summary, then where your time went.</figcaption>
       </figure>
     </div>
 
-    <h3 class="sub">Your data stays on your Mac</h3>
-    <div class="split">
-      <div class="panel">
-        <h4>🔒 Privacy</h4>
-        <ul>
-          <li>Usage stats and browsing history are stored locally only</li>
-          <li>Banking, payment, email, medical and government sites aren't even title-logged by default</li>
-          <li>Only the fields needed for a judgment go to the model; API keys live in the Keychain</li>
-          <li>Delete records by day or by site</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h4>📱 There's an iPhone version too</h4>
-        <ul>
-          <li>Installs with a free Apple account</li>
-          <li>Built on Shortcuts automations plus a Safari extension</li>
-          <li>On the Mac, Chrome and Safari extensions record what you watched</li>
-          <li>The promo video is written in Remotion; its source is in the repo</li>
-        </ul>
+    <div class="install-wrap">
+      <p>Requires macOS 13+ and Xcode. Install from source for now:</p>
+<pre class="install">git clone https://github.com/realyin/whale-up.git
+cd whale-up
+./scripts/install.sh        <span class="c"># build, install and launch</span>
+./scripts/setup_voice.sh    <span class="c"># optional: give her a voice</span></pre>
+      <div class="links">
+        <a href="https://github.com/realyin/whale-up">View on GitHub</a>
+        <a href="https://github.com/realyin/whale-up/blob/main/ios/README.md">Install the iPhone version</a>
       </div>
     </div>
-
-    <h3 class="sub" id="whaleup-install">Install<small>Requires macOS 13+ and Xcode (or a Swift 6 toolchain). Build from source for now</small></h3>
-<pre class="code"><span class="k">git clone</span> https://github.com/realyin/whale-up.git
-<span class="k">cd</span> whale-up
-./scripts/install.sh        <span class="c"># build, install to /Applications and launch</span>
-./scripts/setup_voice.sh    <span class="c"># optional: her anime voice</span>
-./scripts/build_safari.sh   <span class="c"># optional: Safari extension</span></pre>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 realyin</span>
-    <span><a href="https://github.com/realyin">github.com/realyin</a></span>
+    <span>realyin, 2026</span>
+    <span>More at <a href="https://github.com/realyin">github.com/realyin</a></span>
   </div>
 </footer>
 

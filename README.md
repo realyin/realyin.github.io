@@ -11,6 +11,7 @@
 - `index.html`：中文版
 - `en/index.html`：英文版（`/en/`）
 - `assets/site.css`：两个页面共用的样式
+- `assets/site.js`：三个互动演示（血缘图、阅读工具、刷视频滑块），文字写在 HTML 里，中英文共用
 - `assets/whaleup/`：图片
 
 本地预览：
@@ -21,4 +22,4 @@ python3 -m http.server 8765
 
 然后打开 http://localhost:8765 。
 
-加新项目：在 `index.html` 顶部的 `.cards` 里加一张卡片，再照着现有的 `<section class="project">` 复制一段；`en/index.html` 同样改一遍（英文页里的图片路径要加 `../`）。
+加新项目：在首屏 `.qs` 里加一个问题，再照着现有的 `<section class="proj">` 复制一段；`en/index.html` 同样改一遍（英文页里的图片路径要加 `../`）。
