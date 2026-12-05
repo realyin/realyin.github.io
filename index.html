@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>realyin 的作品</title>
+<meta name="description" content="realyin 正在做的东西：鲸醒 WhaleUp（会施法的防沉迷桌宠）和 Scope Lineage（把 Spark/Hive SQL 变成可追溯事实的血缘分析器）。">
+<meta property="og:title" content="realyin 的作品">
+<meta property="og:description" content="鲸醒 WhaleUp · Scope Lineage">
+<meta property="og:image" content="assets/whaleup/ring.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐋</text></svg>">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #efede6;
+  --ink: #1b1d29;
+  --ink-2: #4a4d5c;
+  --ink-3: #7c7f8c;
+  --line: #e2dfd6;
+  --navy: #1f2b5e;
+  --sea: #3b6fd4;
+  --sea-soft: #e4ecfb;
+  --chip: #f4e3d7;
+  --junk: #d9693a;
+  --good: #3b6fd4;
+  --code-bg: #1b1f33;
+  --code-ink: #dfe3f2;
+  --code-dim: #8a90ab;
+  --code-str: #f0b77a;
+  --code-kw: #8fb4ff;
+  --radius: 14px;
+  --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11131c; --surface: #191c28; --surface-2: #212534; --ink: #eceef5; --ink-2: #b4b8c8;
+    --ink-3: #868a9c; --line: #2c3042; --navy: #a9bcf5; --sea: #7aa2ff; --sea-soft: #1f2a48;
+    --chip: #3a2a22; --code-bg: #0b0d15;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11131c; --surface: #191c28; --surface-2: #212534; --ink: #eceef5; --ink-2: #b4b8c8;
+  --ink-3: #868a9c; --line: #2c3042; --navy: #a9bcf5; --sea: #7aa2ff; --sea-soft: #1f2a48;
+  --chip: #3a2a22; --code-bg: #0b0d15;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.75 var(--sans); -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--sea); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: .1em .35em; border-radius: 5px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* nav */
+nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
+nav .brand { font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+nav .links { display: flex; gap: 22px; font-size: 15px; }
+nav .links a { color: var(--ink-2); }
+
+/* intro */
+.intro { padding: 96px 0 72px; }
+.intro .eyebrow { color: var(--ink-3); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 18px; }
+.intro h1 { font-family: var(--serif); font-size: clamp(34px, 6vw, 56px); line-height: 1.25; margin: 0 0 22px; font-weight: 700; color: var(--navy); }
+.intro p.lead { font-size: 18px; color: var(--ink-2); max-width: 640px; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 48px; }
+.pcard { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 24px 22px; color: var(--ink); transition: transform .15s, border-color .15s; }
+.pcard:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--sea); }
+.pcard .tag { font-size: 13px; color: var(--ink-3); }
+.pcard h3 { margin: 6px 0 6px; font-size: 22px; }
+.pcard p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.pcard .go { margin-top: 14px; font-size: 14px; color: var(--sea); }
+
+/* project sections */
+section.project { padding: 88px 0; border-top: 1px solid var(--line); }
+.phead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+.phead h2 { font-family: var(--serif); font-size: clamp(30px, 5vw, 44px); margin: 0; line-height: 1.2; color: var(--navy); }
+.phead .meta { color: var(--ink-3); font-size: 14px; }
+.tagline { font-size: 19px; color: var(--ink-2); margin: 10px 0 0; max-width: 720px; }
+blockquote { margin: 28px 0 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--sea); font-family: var(--serif); font-size: 20px; color: var(--ink); }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+.btn:hover { text-decoration: none; border-color: var(--sea); }
+.btn.primary { background: var(--navy); color: var(--bg); border-color: var(--navy); }
+.btn svg { width: 18px; height: 18px; fill: currentColor; }
+h3.sub { font-size: 22px; margin: 64px 0 20px; }
+h3.sub small { display: block; font-size: 14px; font-weight: 400; color: var(--ink-3); margin-top: 4px; }
+
+/* whaleup hero */
+.hero-media { margin-top: 44px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #0d1220; }
+.hero-media img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.caption { font-size: 13px; color: var(--ink-3); margin-top: 10px; text-align: center; }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.feat .ico { font-size: 24px; line-height: 1; }
+.feat h4 { margin: 12px 0 6px; font-size: 17px; }
+.feat p { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.7; }
+
+/* escalation steps */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; }
+.step { position: relative; padding: 0 18px 0 0; }
+.step .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--sea-soft); color: var(--sea); position: relative; z-index: 1; }
+.step:last-child .dot { background: var(--junk); color: #fff; }
+.step::before { content: ""; position: absolute; top: 20px; left: 40px; right: 0; height: 2px; background: var(--line); }
+.step:last-child::before { display: none; }
+.step h4 { margin: 14px 0 4px; font-size: 16px; }
+.step p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.note { margin-top: 22px; font-size: 14px; color: var(--ink-3); }
+
+.shots { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; align-items: start; }
+.shot { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.shot figcaption { background: var(--surface); border-top: 1px solid var(--line); padding: 10px 16px; font-size: 13.5px; color: var(--ink-2); }
+figure { margin: 0; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+.panel h4 { margin: 0 0 10px; font-size: 17px; }
+.panel ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); font-size: 14.5px; }
+.panel li { margin: 4px 0; }
+
+pre.code { margin: 0; background: var(--code-bg); color: var(--code-ink); border-radius: 12px; padding: 18px 20px; overflow-x: auto; font: 13.5px/1.65 var(--mono); }
+pre.code .c { color: var(--code-dim); }
+pre.code .s { color: var(--code-str); }
+pre.code .k { color: var(--code-kw); }
+
+/* scope lineage diagram */
+.lineage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.flow { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1.1fr 28px 1fr; align-items: center; gap: 6px; }
+.col { display: flex; flex-direction: column; gap: 10px; }
+.node { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font: 12.5px/1.45 var(--mono); background: var(--bg); word-break: break-word; }
+.node b { display: block; font: 600 11px/1.4 var(--sans); color: var(--ink-3); letter-spacing: .04em; margin-bottom: 2px; }
+.node.lit { border-style: dashed; border-color: var(--junk); }
+.node.lit b { color: var(--junk); }
+.node.cte { border-color: var(--sea); }
+.node.root { border-color: var(--navy); }
+.node.tgt { background: var(--navy); color: var(--bg); border-color: var(--navy); }
+.node.tgt b { color: color-mix(in srgb, var(--bg) 70%, transparent); }
+.arrow { color: var(--ink-3); text-align: center; font-size: 18px; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; font-size: 13px; color: var(--ink-3); }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--sea); }
+.legend .l-lit::before { border: 1px dashed var(--junk); }
+
+.callouts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+
+table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+table.cmp th, table.cmp td { padding: 11px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.cmp thead th { background: var(--surface-2); font-size: 13.5px; color: var(--ink-2); font-weight: 600; }
+table.cmp tbody tr:last-child td { border-bottom: 0; }
+table.cmp td:first-child { color: var(--ink-2); }
+table.cmp td.win { color: var(--ink); font-weight: 600; }
+.tablewrap { overflow-x: auto; border-radius: var(--radius); }
+
+.layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.layer { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.layer .n { font: 700 12px/1 var(--mono); color: var(--sea); letter-spacing: .08em; }
+.layer h4 { margin: 10px 0 6px; font-size: 17px; }
+.layer p { margin: 0 0 10px; font-size: 14.5px; color: var(--ink-2); }
+.layer .mods { font: 12.5px/1.6 var(--mono); color: var(--ink-3); }
+
+footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--ink-3); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .features, .layers { grid-template-columns: 1fr 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .arrow { transform: rotate(90deg); line-height: 1; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  nav .links { gap: 14px; font-size: 14px; }
+  nav .links .hide-sm { display: none; }
+  .intro { padding: 64px 0 52px; }
+  .cards, .features, .layers, .shots, .split, .callouts { grid-template-columns: 1fr; }
+  section.project { padding: 64px 0; }
+  .steps { grid-template-columns: 1fr; gap: 18px; }
+  .step { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding: 0; }
+  .step .dot { grid-row: span 2; }
+  .step h4 { margin: 0; }
+  .step::before { top: 40px; left: 19px; right: auto; bottom: -18px; width: 2px; height: auto; }
+  .lineage { padding: 18px; }
+  blockquote { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">realyin</a>
+    <div class="links">
+      <a href="#whaleup">鲸醒 WhaleUp</a>
+      <a href="#scope-lineage">Scope Lineage</a>
+      <a class="hide-sm" href="https://github.com/realyin">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="intro" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Projects · realyin</p>
+    <h1>我在做的东西</h1>
+    <p class="lead">一个住在 Mac 屏幕角落、帮你戒掉刷短视频的桌宠，和一个把复杂 SQL 拆成可验证事实的血缘分析器。两个都开源，都在 GitHub 上。</p>
+    <div class="cards">
+      <a class="pcard" href="#whaleup">
+        <span class="tag">macOS · iPhone · Swift</span>
+        <h3>🐋 鲸醒 WhaleUp</h3>
+        <p>会施法的大肥鱼。看你刷太久就劝你，劝不动就飞到浏览器上把网页关掉。</p>
+        <div class="go">往下看 →</div>
+      </a>
+      <a class="pcard" href="#scope-lineage">
+        <span class="tag">Python · Spark/Hive SQL · 数据血缘</span>
+        <h3>🧬 Scope Lineage</h3>
+        <p>把 Spark/Hive SQL 转换成结构化、可追溯的事实，供 Agent、RAG 和 AI 知识库使用。</p>
+        <div class="go">往下看 →</div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ WhaleUp ============ -->
+<section class="project" id="whaleup">
+  <div class="wrap">
+    <div class="phead">
+      <h2>鲸醒 WhaleUp</h2>
+      <span class="meta">macOS 13+ · iPhone · MIT</span>
+    </div>
+    <p class="tagline">一条住在 Mac 屏幕右下角、会施法的大肥鱼。平时陪着你；发现你刷短视频、刷没营养的内容太久了，就冒出来劝你。</p>
+    <blockquote>凌晨两点，你：“再刷最后一个。”<br>她：“……你已经刷了 47 分钟了哦。”</blockquote>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/realyin/whale-up">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        在 GitHub 上看源码
+      </a>
+      <a class="btn" href="#whaleup-install">怎么安装</a>
+    </div>
+
+    <figure class="hero-media">
+      <img src="assets/whaleup/hero.gif" width="720" height="405" alt="鲸醒的大肥鱼飞到浏览器上挥魔杖，把网页关掉">
+    </figure>
+    <p class="caption">她飞到浏览器右上角挥魔杖，“砰”地把网页关掉，再飞回来。</p>
+
+    <h3 class="sub">她会做什么</h3>
+    <div class="features">
+      <div class="feat"><div class="ico">⏱️</div><h4>记账</h4><p>每个网站、每个 App 每天用了多久。一天从凌晨 4 点开始算，熬夜刷到凌晨也记在当天。</p></div>
+      <div class="feat"><div class="ico">🥦</div><h4>分得清有没有营养</h4><p>接上 DeepSeek、Claude、OpenAI 兼容接口或本机 Ollama（用你自己的 Key），学习时不打扰，刷没营养的才管。</p></div>
+      <div class="feat"><div class="ico">💬</div><h4>逐级劝导</h4><p>劝导文案会根据你正在看的内容来写，越劝越认真。不听劝？那就到下一级。</p></div>
+      <div class="feat"><div class="ico">🪄</div><h4>强制关闭</h4><p>给抖音、B 站这类网站设每天的总时长，刷满就关，当天再打开也关。想放松限制，得手打一串 20 位随机码。</p></div>
+      <div class="feat"><div class="ico">📓</div><h4>日结与周复盘</h4><p>每天写一段小结、每周写一篇复盘，可以直接写进 Obsidian。</p></div>
+      <div class="feat"><div class="ico">🍚</div><h4>陪着你</h4><p>饭点捧着大碗米饭开吃，坐久了伸懒腰，你离开就睡着。右键点她，功能会围着她转一圈。</p></div>
+    </div>
+
+    <h3 class="sub">从提醒到施法，一共四级<small>默认连续刷满 20 分钟开始提醒，夜里 23:00 到 6:00 只要 5 分钟</small></h3>
+    <div class="steps">
+      <div class="step"><div class="dot">1</div><h4>气泡提醒</h4><p>在她头顶的气泡里说，用二次元少女音读出来。</p></div>
+      <div class="step"><div class="dot">2</div><h4>倒计时</h4><p>“再刷 5 分钟”可以，5 分钟后语气会更认真。</p></div>
+      <div class="step"><div class="dot">3</div><h4>问你为什么在刷</h4><p>写下理由。这些原因会进到趋势和复盘里。</p></div>
+      <div class="step"><div class="dot">4</div><h4>施法关闭</h4><p>只关当前这一页，浏览器和其他标签页都不动。</p></div>
+    </div>
+    <p class="note">觉得她关错了？可以点“我需要看这个”跟她讲道理，说服了她就放行这一条。</p>
+
+    <h3 class="sub">看看界面</h3>
+    <div class="shots">
+      <figure class="shot">
+        <img src="assets/whaleup/ring.png" width="1000" height="760" alt="右键点大肥鱼，功能按钮围成一圈：动作、施魔法、今天、加入名单、暂停 1 小时、更多" loading="lazy">
+        <figcaption>右键点她：动作、施魔法、今天、加入名单……顶上的缎带是今天的概况</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/whaleup/today.png" width="1300" height="911" alt="今天页：一句话小结、全天色带、有营养和没营养网站的时长" loading="lazy">
+        <figcaption>“今天”页：教练的一句话小结、0–24 点色带、时间花在了哪</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub">数据留在你的电脑上</h3>
+    <div class="split">
+      <div class="panel">
+        <h4>🔒 隐私</h4>
+        <ul>
+          <li>时长统计和浏览记录都只存在本机</li>
+          <li>银行、支付、邮箱、医疗、政务这类网站默认连标题都不记</li>
+          <li>发给大模型的只有判断需要的字段，API Key 存在系统钥匙串里</li>
+          <li>可以按天、按网站删除记录</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>📱 也有 iPhone 版</h4>
+        <ul>
+          <li>免费 Apple 账号就能装</li>
+          <li>用快捷指令自动化加 Safari 扩展来实现</li>
+          <li>Mac 上另有 Chrome / Safari 扩展，用来记录看过的内容</li>
+          <li>宣传短片用 Remotion 写成，源码在仓库里</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub" id="whaleup-install">安装<small>需要 macOS 13 以上和 Xcode（或 Swift 6 工具链），目前只能从源码编译</small></h3>
+<pre class="code"><span class="k">git clone</span> https://github.com/realyin/whale-up.git
+<span class="k">cd</span> whale-up
+./scripts/install.sh        <span class="c"># 编译、装到“应用程序”并启动</span>
+./scripts/setup_voice.sh    <span class="c"># 可选：装她的二次元语音</span>
+./scripts/build_safari.sh   <span class="c"># 可选：Safari 扩展</span></pre>
+  </div>
+</section>
+
+<!-- ============ Scope Lineage ============ -->
+<section class="project" id="scope-lineage">
+  <div class="wrap">
+    <div class="phead">
+      <h2>Scope Lineage</h2>
+      <span class="meta">Python 3.10–3.12 · Apache-2.0</span>
+    </div>
+    <p class="tagline">把 Spark/Hive SQL 转换成结构化、可追溯的事实，供 Agent、RAG、搜索和 AI 知识库使用。</p>
+    <blockquote>普通血缘告诉你数据从哪里来；Scope Lineage 进一步告诉你，它是怎样一步一步变成当前字段的。</blockquote>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/realyin/scope-lineage">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        在 GitHub 上看源码
+      </a>
+      <a class="btn" href="https://github.com/realyin/scope-lineage/blob/main/docs/zh-CN/value-and-use-cases.md">读中文长文</a>
+    </div>
+
+    <p class="tagline" style="margin-top:40px;font-size:16px">它是离线的静态分析器，不需要 Spark 集群、数据库凭据或大模型。CTE、子查询、字段表达式、JOIN、过滤、聚合、窗口，还有它证明不了的地方，都会保存成版本化的 <code>lineage.json</code> 和 <code>diagnostics.json</code>。</p>
+
+    <h3 class="sub">看一个例子<small>两张来源表经过 UNION ALL 统一口径，再做聚合</small></h3>
+<pre class="code"><span class="k">WITH</span> normalized_orders <span class="k">AS</span> (
+  <span class="k">SELECT</span> pay_amount, pay_status, <span class="s">'APP'</span> <span class="k">AS</span> order_channel
+  <span class="k">FROM</span> ods.app_order
+  <span class="k">UNION ALL</span>
+  <span class="k">SELECT</span> order_amount <span class="k">AS</span> pay_amount, order_status <span class="k">AS</span> pay_status, <span class="s">'WEB'</span> <span class="k">AS</span> order_channel
+  <span class="k">FROM</span> ods.web_order
+)
+<span class="k">SELECT</span> order_channel,
+       <span class="k">SUM</span>(<span class="k">CASE WHEN</span> pay_status = <span class="s">'PAID'</span> <span class="k">THEN</span> pay_amount <span class="k">ELSE</span> 0 <span class="k">END</span>) <span class="k">AS</span> paid_amount
+<span class="k">FROM</span> normalized_orders
+<span class="k">GROUP BY</span> order_channel;</pre>
+
+    <div class="lineage" style="margin-top:16px">
+      <div class="flow" role="img" aria-label="字段血缘：两张来源表的金额字段和两个常量经过 CTE normalized_orders，再经过聚合，写入目标表 paid_amount">
+        <div class="col">
+          <div class="node"><b>来源字段</b>ods.app_order.pay_amount</div>
+          <div class="node"><b>来源字段</b>ods.web_order.order_amount</div>
+          <div class="node lit"><b>常量，不是字段</b>'APP' / 'WEB'</div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="col"><div class="node cte"><b>CTE</b>normalized_orders<br>UNION ALL</div></div>
+        <div class="arrow">→</div>
+        <div class="col"><div class="node root"><b>聚合 · 粒度变化</b>SUM(CASE WHEN pay_status = 'PAID' …)</div></div>
+        <div class="arrow">→</div>
+        <div class="col"><div class="node tgt"><b>目标字段</b>mart.order_channel_metrics.paid_amount</div></div>
+      </div>
+      <div class="legend"><span>能追到物理表的字段</span><span class="l-lit">生成出来的值</span></div>
+    </div>
+
+    <div class="callouts">
+      <div class="panel">
+        <h4><code>order_channel</code> 是常量，不是字段</h4>
+        <p style="margin:0;color:var(--ink-2);font-size:14.5px">SQLLineage 1.5.8 会把它记成来自 <code>normalized_orders.order_channel</code>，但这个字段并不存在。Scope Lineage 把它记为 <code>generated</code>，来源是两个 <code>CONSTANT</code>：<code>'APP'</code> 和 <code>'WEB'</code>。</p>
+      </div>
+      <div class="panel">
+        <h4><code>paid_amount</code> 在两个分支里读的字段名不一样</h4>
+        <p style="margin:0;color:var(--ink-2);font-size:14.5px">表达式原样保留，两个分支分别追到 <code>ods.app_order.pay_amount</code> 和 <code>ods.web_order.order_amount</code>，并标注 <code>AGGREGATE</code> 与 <code>trace_complete: true</code>。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">和 SQLLineage 的区别<small>普通的 CTE 加 JOIN，两者给出的来源相同；区别在每条边附带的证据</small></h3>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr><th></th><th>SQLLineage 1.5.8 <code>-l column</code></th><th>Scope Lineage</th></tr></thead>
+        <tbody>
+          <tr><td>CTE / JOIN 字段血缘</td><td>能解析</td><td>来源相同，两者一致</td></tr>
+          <tr><td>常量投影</td><td>报成一个不存在的字段</td><td class="win">记为 <code>generated_sources</code> 下的 <code>CONSTANT</code></td></tr>
+          <tr><td>UNION 分支到物理表</td><td>部分字段停在 CTE</td><td class="win">按分支分别追到物理表</td></tr>
+          <tr><td>带元数据的 <code>SELECT *</code></td><td><code>mart.t.* &lt;- ods.s.*</code></td><td class="win">展开成具体字段</td></tr>
+          <tr><td>加工类型和表达式</td><td>不提供</td><td class="win"><code>DIRECT</code> / <code>EXPRESSION</code> / <code>AGGREGATE</code> / <code>CONDITIONAL</code> 加原始 SQL</td></tr>
+          <tr><td>多语句脚本</td><td>合并成一个结果</td><td class="win">每条写入语句单独一份血缘</td></tr>
+          <tr><td>证明不了的地方</td><td>不报告</td><td class="win">写进 <code>diagnostics.json</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">分三层，各有边界<small>只产出可验证的结构，不替人编业务含义</small></h3>
+    <div class="layers">
+      <div class="layer"><div class="n">01</div><h4>事实引擎</h4><p>SQL 和调度任务输入、scope 解析、字段级血缘、任务状态与诊断，也就是版本化契约本身。</p><div class="mods">scope · metadata · contract · serialize</div></div>
+      <div class="layer"><div class="n">02</div><h4>派生视图</h4><p>只从契约确定性派生的文档：mapping、任务语义骨架、表卡、术语与值域。</p><div class="mods">render</div></div>
+      <div class="layer"><div class="n">03</div><h4>知识生产支持</h4><p>概念目录、表语义材料包与校验、确认回写、验收题单，给写业务含义的人和模型做核对。</p><div class="mods">catalog · semantics · questions</div></div>
+    </div>
+
+    <h3 class="sub">跑一下</h3>
+<pre class="code"><span class="k">scope-lineage parse</span> \
+  --sql-file examples/sql/order_channel_metrics.sql \
+  --schema examples/metadata/schema_info.json \
+  --target-ddl-metadata examples/metadata/target_tables \
+  --out /tmp/scope-lineage
+<span class="c"># 结果在 /tmp/scope-lineage/order_channel_metrics/lineage.json 的 end_to_end_lineage 里</span></pre>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 realyin</span>
+    <span><a href="https://github.com/realyin">github.com/realyin</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
