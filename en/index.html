@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>realyin · three tools</title>
-<meta name="description" content="Three tools, each answering one question: how was this number calculated (Scope Lineage)? What is this sentence actually saying (Yuejian Gist)? Where did my time go (WhaleUp)?">
+<meta name="description" content="Three tools, each answering one question: what is this number and where does it come from (Scope Lineage)? What is this sentence actually saying (Yuejian Gist)? Where did my time go (WhaleUp)?">
 <meta property="og:title" content="realyin · three tools">
-<meta property="og:description" content="How was this number calculated? What is this sentence actually saying? Where did my time go?">
+<meta property="og:description" content="What is this number, and where does it come from? What is this sentence actually saying? Where did my time go?">
 <meta property="og:image" content="https://realyin.github.io/assets/whaleup/ring.png">
 <meta name="theme-color" content="#14213d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐋</text></svg>">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;900&family=Noto+Serif+SC:wght@600;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
-<style>:root { --serif: "Noto Serif", "Noto Serif SC", Georgia, serif; } .qs .q { letter-spacing: -.02em; font-size: clamp(30px, 5.1vw, 64px); } .panel .meaning { font-weight: 400; font-family: Georgia, serif; }</style>
+<style>:root { --serif: "Noto Serif", "Noto Serif SC", Georgia, serif; } .qs .q { letter-spacing: -.02em; font-size: clamp(26px, 3.3vw, 42px); } .panel .meaning { font-weight: 400; font-family: Georgia, serif; }</style>
 <script defer src="../assets/site.js"></script>
 </head>
 <body>
@@ -40,8 +40,8 @@
     <p class="who">I'm realyin. These are the three tools I'm building — each one answers a single question.</p>
     <ol class="qs">
       <li><a href="#lineage">
-        <span class="q"><span>How was this number</span><span>calculated?</span></span>
-        <span class="ans"><b>Scope Lineage</b><small>Turns Spark/Hive SQL into column history you can check</small></span>
+        <span class="q"><span>What is this number,</span><span>and where does it come from?</span></span>
+        <span class="ans"><b>Scope Lineage</b><small>Recovers column lineage from SQL tasks, then builds a business ontology</small></span>
       </a></li>
       <li><a href="#reader">
         <span class="q"><span>What is this sentence</span><span>actually saying?</span></span>
@@ -58,10 +58,13 @@
 <!-- ======================= Scope Lineage ======================= -->
 <section class="proj" id="lineage" aria-labelledby="h-lineage">
   <div class="wrap">
-    <p class="ask">How was this number calculated?</p>
+    <p class="ask">What is this number, and where does it come from?</p>
     <h2 id="h-lineage">Scope Lineage</h2>
-    <p class="lead">When a column in a report looks wrong, you need to know which tables it came from, which CTEs and JOINs it passed through, and where it got aggregated. Scope Lineage reads your Spark/Hive SQL and writes each column's history as <em>JSON you can verify line by line</em> — so an AI can answer from evidence instead of guessing from hundreds of lines of SQL.</p>
+    <p class="lead">Thousands of SQL tasks in a warehouse record how data gets processed — and hide what the business actually looks like. Scope Lineage reads them in two steps: first it recovers <em>how every column is calculated</em>, then it builds a <em>business ontology</em> from those tasks: which entities and events exist, which numbers identify them, how their states change, and which tables carry them. Every statement keeps its source, so an AI can answer from it and a person can check it.</p>
 
+    <div class="part">
+    <h3><small>Step one</small>How each column is calculated</h3>
+    <p>Reads Spark/Hive SQL and unwinds CTEs, subqueries, JOINs, aggregates and windows down to physical tables, written as lineage.json you can verify line by line.</p>
     <div class="lab">
       <div class="lab-head">
         <span class="hint">Pick a target column to see where it came from:</span>
@@ -132,16 +135,75 @@
 <span class="k">FROM</span> normalized_orders
 <span class="k">GROUP BY</span> order_channel;</pre>
     </details>
+    </div>
+
+    <div class="part">
+    <h3><small>Step two</small>Building a business ontology from SQL tasks</h3>
+    <p>Knowing where a column comes from isn't enough — you also need to know what it is in business terms. Hand a batch of task JSON and table schemas to an agent, let it follow the runbook step by step, and you get an ontology catalog backed by evidence.</p>
+    <div class="onto">
+      <ol class="pipe">
+        <li><b>Parse the tasks</b><p>Column lineage and upstream/downstream dependencies for every task.</p><code>lineage.json</code></li>
+        <li><b>Table cards and terms</b><p>Who writes and reads each table, and what each column is called across the corpus.</p><code>tables.json</code> <code>glossary.json</code></li>
+        <li><b>Table semantics</b><p>One writer per table, then an independent reviewer who looks for mistakes without seeing the writer's reasoning.</p><code>docs/</code> <code>reviews/</code></li>
+        <li class="ours"><b>Ontology catalog</b><p>Domains; entities, events and roles; their identifiers, attributes, states and relations; and which column of which table represents them.</p><code>catalog/</code></li>
+        <li><b>Build and ask</b><p>Validate the catalog, attach lineage evidence, render one page per concept — or ask it a question directly.</p><code>ontology.json</code> <code>site/concepts/</code></li>
+      </ol>
+
+      <div class="concept" data-tabs>
+        <div class="concept-head">
+          <div class="name">Loan<small>concept:loan</small></div>
+          <div class="tags"><span>Entity</span><span>Lending domain</span><span class="ok">Confirmed by business owner</span></div>
+          <p>One amount lent to a borrower, repaid over one or more instalments.</p>
+        </div>
+        <div class="pick" role="group" aria-label="Which part of Loan to show">
+          <button type="button" data-tab="def">Identifiers &amp; attributes</button>
+          <button type="button" data-tab="states">States</button>
+          <button type="button" data-tab="tables">Tables</button>
+        </div>
+        <div class="pane" data-pane="def">
+          <table class="kv">
+            <tr><th>Primary identifier</th><td>Loan number <code>loan_no</code></td></tr>
+            <tr><th>Principal</th><td>Amount, CNY</td></tr>
+            <tr><th>Loan status</th><td>Normal / Overdue / Settled</td></tr>
+            <tr><th>Overdue penalty</th><td>Amount, CNY<span class="why">Derived: overdue principal × daily penalty rate × days overdue</span></td></tr>
+            <tr><th>Takes part in</th><td>Disbursement, repayment, fee waiver</td></tr>
+          </table>
+        </div>
+        <div class="pane states" data-pane="states" hidden>
+          <svg viewBox="0 0 460 236" role="img" aria-label="Loan states: overdue returns to normal on repayment, normal becomes settled on repayment, overdue becomes settled on fee waiver">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+              <marker id="ahw" class="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <g class="ev"><path d="M318,46 C260,22 200,22 142,46" marker-end="url(#ah)"/><text x="230" y="22" text-anchor="middle">repayment</text></g>
+            <g class="ev"><path d="M92,72 C92,140 120,180 176,190" marker-end="url(#ah)"/><text x="66" y="150" text-anchor="middle">repayment</text></g>
+            <g class="ev waive"><path d="M368,72 C368,140 340,180 284,190" marker-end="url(#ahw)"/><text x="400" y="150" text-anchor="middle">fee waiver</text></g>
+            <g class="st"><rect x="40" y="30" width="104" height="42" rx="21"/><text x="92" y="56" text-anchor="middle">Normal</text></g>
+            <g class="st"><rect x="316" y="30" width="104" height="42" rx="21"/><text x="368" y="56" text-anchor="middle">Overdue</text></g>
+            <g class="st"><rect x="178" y="170" width="104" height="42" rx="21"/><text x="230" y="196" text-anchor="middle">Settled</text></g>
+          </svg>
+          <p>Every state and the event that moves a loan into it lives in the catalog, ready to be queried.</p>
+        </div>
+        <div class="pane" data-pane="tables" hidden>
+          <div class="tbl"><b>dwd_lending_loan_df</b><p>A full daily snapshot, one row per loan. <span>Status codes 1, 2, 3 mean normal, overdue, settled. Source: SQL, confirmed.</span></p></div>
+          <div class="tbl"><b>dwd_lending_loan_status_his</b><p>A zipper table of status history: the start and end date of every status a loan held. <span>Source: business owner.</span></p></div>
+          <div class="tbl"><b>dwd_lending_repayment_di</b><p>Repayment detail, linked to the loan by loan number. <span>Here loan_no is a foreign key, not the primary key.</span></p></div>
+        </div>
+      </div>
+    </div>
+    <p class="demo-note">Example taken from the demo catalog in the repo: a fictional consumer-lending company.</p>
+    </div>
 
     <div class="points">
-      <div><h4>No cluster needed</h4><p>Offline static analysis. No Spark cluster, no database credentials, no LLM calls.</p></div>
-      <div><h4>Says what it can't prove</h4><p>Parse failures, ambiguity and missing metadata all go into diagnostics.json. Guesses are never presented as facts.</p></div>
-      <div><h4>Built for AI on top</h4><p>The output is a versioned JSON contract. Agents, RAG and knowledge graphs can cite a specific scope, expression and source column.</p></div>
+      <div><h4>No cluster needed</h4><p>Offline static analysis. No Spark cluster or database credentials, and no LLM calls in the lineage step.</p></div>
+      <div><h4>Says what it can't prove</h4><p>Parse failures, ambiguity and missing metadata go into diagnostics.json; unconfirmed ontology entries stay drafts. Guesses are never presented as facts.</p></div>
+      <div><h4>People decide, machines propose</h4><p>The ontology catalog is maintained by people and is the single source of truth. Lineage, table cards and LLMs can only propose changes, and every statement carries its source and evidence.</p></div>
     </div>
 
     <div class="links">
       <a class="btn" href="https://github.com/realyin/scope-lineage">View on GitHub</a>
       <a href="https://github.com/realyin/scope-lineage/blob/main/docs/en/lineage-json.md">Read the lineage.json contract</a>
+      <a href="https://github.com/realyin/scope-lineage/blob/main/docs/en/task-to-ontology.md">From tasks to an ontology</a>
     </div>
   </div>
 </section>

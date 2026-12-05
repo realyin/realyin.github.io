@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>realyin 的三个工具</title>
-<meta name="description" content="三个工具，各回答一个问题：这个数字是怎么算出来的（Scope Lineage）？这句话到底在说什么（阅见 Gist）？我的时间去哪了（鲸醒 WhaleUp）？">
+<meta name="description" content="三个工具，各回答一个问题：这个数字从哪来、代表什么（Scope Lineage）？这句话到底在说什么（阅见 Gist）？我的时间去哪了（鲸醒 WhaleUp）？">
 <meta property="og:title" content="realyin 的三个工具">
-<meta property="og:description" content="这个数字，是怎么算出来的？这句话，到底在说什么？我的时间，去哪了？">
+<meta property="og:description" content="这个数字，从哪来，代表什么？这句话，到底在说什么？我的时间，去哪了？">
 <meta property="og:image" content="https://realyin.github.io/assets/whaleup/ring.png">
 <meta name="theme-color" content="#14213d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐋</text></svg>">
@@ -39,8 +39,8 @@
     <p class="who">我是 realyin。下面是我在做的三个工具，每个回答一个问题。</p>
     <ol class="qs">
       <li><a href="#lineage">
-        <span class="q"><span>这个数字，</span><span>是怎么算出来的？</span></span>
-        <span class="ans"><b>Scope Lineage</b><small>把 Spark/Hive SQL 拆成可以核对的字段来历</small></span>
+        <span class="q"><span>这个数字，</span><span>从哪来，代表什么？</span></span>
+        <span class="ans"><b>Scope Lineage</b><small>从 SQL 任务里还原字段血缘，再搭起业务本体</small></span>
       </a></li>
       <li><a href="#reader">
         <span class="q"><span>这句话，</span><span>到底在说什么？</span></span>
@@ -57,10 +57,13 @@
 <!-- ======================= Scope Lineage ======================= -->
 <section class="proj" id="lineage" aria-labelledby="h-lineage">
   <div class="wrap">
-    <p class="ask">这个数字，是怎么算出来的？</p>
+    <p class="ask">这个数字，从哪来，代表什么？</p>
     <h2 id="h-lineage">Scope Lineage</h2>
-    <p class="lead">报表里一个字段不对，你得知道它从哪几张表来、经过了哪些 CTE 和 JOIN、在哪一步被聚合。Scope Lineage 读你的 Spark/Hive SQL，把每个字段的来历写成<em>可以逐条核对的 JSON</em>。AI 回答问题时可以指着证据说话，不用对着几百行 SQL 猜。</p>
+    <p class="lead">数仓里成千上万个 SQL 任务，记着数据是怎么加工的，也藏着业务本来的样子。Scope Lineage 分两步把它们读出来：先还原每个字段<em>是怎么算出来的</em>，再从这些任务里搭起<em>业务本体</em>：有哪些实体和事件、靠什么编号识别、状态怎么流转、落在哪些表上。每一条都带着出处，AI 可以照着回答，人可以照着核对。</p>
 
+    <div class="part">
+    <h3><small>第一步</small>字段是怎么算出来的</h3>
+    <p>读 Spark/Hive SQL，把 CTE、子查询、JOIN、聚合、窗口一层层还原到物理表，写成可以逐条核对的 lineage.json。</p>
     <div class="lab">
       <div class="lab-head">
         <span class="hint">点一个目标字段，看它是怎么来的：</span>
@@ -131,16 +134,75 @@
 <span class="k">FROM</span> normalized_orders
 <span class="k">GROUP BY</span> order_channel;</pre>
     </details>
+    </div>
+
+    <div class="part">
+    <h3><small>第二步</small>从 SQL 任务搭起业务本体</h3>
+    <p>光知道字段从哪来还不够，还得知道它在业务上是什么。拿一批任务 JSON 和表结构，由 Agent 按操作手册一步步走，最后得到一份带证据的本体目录。</p>
+    <div class="onto">
+      <ol class="pipe">
+        <li><b>解析任务</b><p>每个任务的字段血缘和上下游依赖。</p><code>lineage.json</code></li>
+        <li><b>表卡与术语</b><p>每张表被谁写、被谁读，列名在整个语料里怎么叫。</p><code>tables.json</code> <code>glossary.json</code></li>
+        <li><b>表语义</b><p>每张表一位写作者，再派一位独立审读员挑错，审读员看不到写作者的推理。</p><code>docs/</code> <code>reviews/</code></li>
+        <li class="ours"><b>本体目录</b><p>业务域，实体、事件和角色，它们的编号、属性、状态与关系，以及哪张表的哪一列表现了它们。</p><code>catalog/</code></li>
+        <li><b>构建与提问</b><p>校验目录，挂上血缘证据，生成每个概念一页，也可以直接对它提问。</p><code>ontology.json</code> <code>site/concepts/</code></li>
+      </ol>
+
+      <div class="concept" data-tabs>
+        <div class="concept-head">
+          <div class="name">借据<small>concept:loan</small></div>
+          <div class="tags"><span>实体</span><span>贷款域</span><span class="ok">业务 owner 已确认</span></div>
+          <p>借给借款人的一笔钱，分一期或多期还清。</p>
+        </div>
+        <div class="pick" role="group" aria-label="查看借据的哪一部分">
+          <button type="button" data-tab="def">编号与属性</button>
+          <button type="button" data-tab="states">状态流转</button>
+          <button type="button" data-tab="tables">落在哪些表</button>
+        </div>
+        <div class="pane" data-pane="def">
+          <table class="kv">
+            <tr><th>主编号</th><td>借据号 <code>loan_no</code></td></tr>
+            <tr><th>本金</th><td>金额，人民币</td></tr>
+            <tr><th>借据状态</th><td>正常 / 逾期 / 结清</td></tr>
+            <tr><th>逾期罚息</th><td>金额，人民币<span class="why">怎么算：逾期本金 × 日罚息率 × 逾期天数</span></td></tr>
+            <tr><th>参与的事件</th><td>放款、还款、减免</td></tr>
+          </table>
+        </div>
+        <div class="pane states" data-pane="states" hidden>
+          <svg viewBox="0 0 460 236" role="img" aria-label="借据状态：逾期经还款回到正常，正常经还款变为结清，逾期经减免变为结清">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+              <marker id="ahw" class="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <g class="ev"><path d="M318,46 C260,22 200,22 142,46" marker-end="url(#ah)"/><text x="230" y="22" text-anchor="middle">还款</text></g>
+            <g class="ev"><path d="M92,72 C92,140 120,180 176,190" marker-end="url(#ah)"/><text x="78" y="150" text-anchor="middle">还款</text></g>
+            <g class="ev waive"><path d="M368,72 C368,140 340,180 284,190" marker-end="url(#ahw)"/><text x="384" y="150" text-anchor="middle">减免</text></g>
+            <g class="st"><rect x="40" y="30" width="104" height="42" rx="21"/><text x="92" y="56" text-anchor="middle">正常</text></g>
+            <g class="st"><rect x="316" y="30" width="104" height="42" rx="21"/><text x="368" y="56" text-anchor="middle">逾期</text></g>
+            <g class="st"><rect x="178" y="170" width="104" height="42" rx="21"/><text x="230" y="196" text-anchor="middle">结清</text></g>
+          </svg>
+          <p>每个状态从哪来、被哪个事件推动，都写在目录里，问答时可以直接查。</p>
+        </div>
+        <div class="pane" data-pane="tables" hidden>
+          <div class="tbl"><b>dwd_lending_loan_df</b><p>每天一份全量快照，一行一笔借据。<span>状态码 1、2、3 分别对应正常、逾期、结清。来源：SQL，已确认。</span></p></div>
+          <div class="tbl"><b>dwd_lending_loan_status_his</b><p>状态历史拉链表，记录每笔借据每段状态的起止日期。<span>来源：业务 owner。</span></p></div>
+          <div class="tbl"><b>dwd_lending_repayment_di</b><p>还款明细，用借据号关联到借据。<span>这里借据号是外键，不是主键。</span></p></div>
+        </div>
+      </div>
+    </div>
+    <p class="demo-note">示例取自仓库里的演示目录：一家虚构的消费信贷公司。</p>
+    </div>
 
     <div class="points">
-      <div><h4>不用连集群</h4><p>离线静态分析。不需要 Spark 集群、数据库账号，也不调用大模型。</p></div>
-      <div><h4>证明不了就直说</h4><p>解析失败、有歧义、缺元数据，都写进 diagnostics.json，不把猜测当成事实。</p></div>
-      <div><h4>给上层 AI 用</h4><p>输出是带版本号的 JSON 契约。Agent、RAG 和知识图谱可以引用到具体的 scope、表达式和来源字段。</p></div>
+      <div><h4>不用连集群</h4><p>离线静态分析。不需要 Spark 集群、数据库账号；血缘这一步也不调用大模型。</p></div>
+      <div><h4>证明不了就直说</h4><p>解析失败、有歧义、缺元数据，都写进 diagnostics.json；本体里没人确认的内容标成草稿，不把猜测当成事实。</p></div>
+      <div><h4>人拍板，机器提议</h4><p>本体目录由人维护，是唯一的事实来源。血缘、表卡和大模型只能提出修改，每条陈述都标着来源和证据。</p></div>
     </div>
 
     <div class="links">
       <a class="btn" href="https://github.com/realyin/scope-lineage">在 GitHub 上看</a>
       <a href="https://github.com/realyin/scope-lineage/blob/main/docs/zh-CN/value-and-use-cases.md">读一篇完整的复杂 SQL 例子</a>
+      <a href="https://github.com/realyin/scope-lineage/blob/main/docs/zh-CN/task-to-ontology.md">从任务到本体怎么做</a>
     </div>
   </div>
 </section>

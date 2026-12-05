@@ -40,6 +40,16 @@
     document.fonts && document.fonts.ready.then(draw);
   }
 
+  // ---------- generic tabs (ontology concept card) ----------
+  document.querySelectorAll('[data-tabs]').forEach(box => {
+    const show = name => {
+      box.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === name));
+      box.querySelectorAll('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== name);
+    };
+    box.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    show(box.querySelector('[data-tab]').dataset.tab);
+  });
+
   // ---------- 阅见: meaning / structure / ask ----------
   const reader = document.querySelector('.reader-stage');
   if (reader) {
