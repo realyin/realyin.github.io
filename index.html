@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>realyin 的作品</title>
-<meta name="description" content="realyin 正在做的东西：鲸醒 WhaleUp（会施法的防沉迷桌宠）和 Scope Lineage（把 Spark/Hive SQL 变成可追溯事实的血缘分析器）。">
+<meta name="description" content="realyin 正在做的东西：鲸醒 WhaleUp（会施法的防沉迷桌宠）、阅见 Gist（iPhone 深读文库）和 Scope Lineage（把 Spark/Hive SQL 变成可追溯事实的血缘分析器）。">
 <meta property="og:title" content="realyin 的作品">
 <meta property="og:description" content="鲸醒 WhaleUp · Scope Lineage">
 <meta property="og:image" content="assets/whaleup/ring.png">
@@ -70,7 +70,7 @@ nav .links a { color: var(--ink-2); }
 .intro .eyebrow { color: var(--ink-3); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 18px; }
 .intro h1 { font-family: var(--serif); font-size: clamp(34px, 6vw, 56px); line-height: 1.25; margin: 0 0 22px; font-weight: 700; color: var(--navy); }
 .intro p.lead { font-size: 18px; color: var(--ink-2); max-width: 640px; margin: 0; }
-.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 48px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
 .pcard { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 24px 22px; color: var(--ink); transition: transform .15s, border-color .15s; }
 .pcard:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--sea); }
 .pcard .tag { font-size: 13px; color: var(--ink-3); }
@@ -165,10 +165,41 @@ table.cmp td.win { color: var(--ink); font-weight: 600; }
 .layer p { margin: 0 0 10px; font-size: 14.5px; color: var(--ink-2); }
 .layer .mods { font: 12.5px/1.6 var(--mono); color: var(--ink-3); }
 
+/* 阅见 Gist：本节换成薄荷绿 */
+#yuejian { --sea: #2f7a5b; --sea-soft: #e2f0e8; --navy: #1f4a3a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #yuejian { --sea: #6cc59b; --sea-soft: #1b3229; --navy: #a6dcc2; } }
+:root[data-theme="dark"] #yuejian { --sea: #6cc59b; --sea-soft: #1b3229; --navy: #a6dcc2; }
+#yuejian .step:last-child .dot { background: var(--sea); color: var(--bg); }
+.status { display: inline-block; font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--sea-soft); color: var(--sea); font-weight: 600; }
+.mock { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; }
+.mock .bar { font-size: 12.5px; color: var(--ink-3); display: flex; justify-content: space-between; margin-bottom: 12px; }
+.mock .read { font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.9; color: var(--ink); margin: 0; }
+.seg { border-radius: 4px; padding: 1px 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.seg.subj { background: color-mix(in srgb, #3b6fd4 16%, transparent); border-bottom: 2px solid #3b6fd4; }
+.seg.verb { background: color-mix(in srgb, #d9693a 20%, transparent); border-bottom: 2px solid #d9693a; }
+.seg.obj  { background: color-mix(in srgb, #2f9a63 16%, transparent); border-bottom: 2px solid #2f9a63; }
+.sheet { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.sheet .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+.sheet .tabs span { font-size: 13px; padding: 4px 12px; border-radius: 8px; color: var(--ink-2); }
+.sheet .tabs span.on { background: var(--navy); color: var(--bg); }
+.sheet .keys { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.sheet .keys span { font-size: 12px; padding: 1px 8px; border-radius: 4px; }
+.sheet p { margin: 0; font-size: 14.5px; color: var(--ink); }
+.qa .q { margin-left: auto; width: fit-content; max-width: 85%; background: var(--sea-soft); color: var(--ink); padding: 8px 14px; border-radius: 14px; font-size: 14.5px; }
+.qa .q .cite-src { display: block; font-size: 12px; color: var(--ink-3); border-left: 2px solid var(--sea); padding-left: 6px; margin-bottom: 4px; }
+.qa .a { margin-top: 12px; background: var(--surface-2); border-radius: 14px; padding: 12px 14px; font-size: 14.5px; }
+.qa .a .lbl { font-size: 12px; color: var(--ink-3); display: flex; justify-content: space-between; margin-bottom: 4px; }
+.qa .a .lbl em { font-style: normal; color: var(--sea); }
+.cite { display: inline-grid; place-items: center; min-width: 18px; height: 18px; font-size: 11px; font-weight: 700; border-radius: 4px; background: var(--sea); color: var(--bg); vertical-align: 1px; margin-left: 2px; }
+.qa .src { margin-top: 12px; font-family: Georgia, serif; font-size: 14.5px; color: var(--ink-2); padding: 8px 12px; border-left: 3px solid var(--sea); background: var(--bg); border-radius: 0 8px 8px 0; }
+.qa .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.qa .chips span { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--sea-soft); color: var(--sea); }
+
 footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--ink-3); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 @media (max-width: 860px) {
+  .cards { grid-template-columns: 1fr; }
   .features, .layers { grid-template-columns: 1fr 1fr; }
   .flow { grid-template-columns: 1fr; }
   .arrow { transform: rotate(90deg); line-height: 1; }
@@ -196,7 +227,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="wrap">
     <a class="brand" href="#top">realyin</a>
     <div class="links">
-      <a href="#whaleup">鲸醒 WhaleUp</a>
+      <a href="#whaleup">鲸醒</a>
+      <a href="#yuejian">阅见</a>
       <a href="#scope-lineage">Scope Lineage</a>
       <a class="hide-sm" href="https://github.com/realyin">GitHub</a>
     </div>
@@ -207,12 +239,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="wrap">
     <p class="eyebrow">Projects · realyin</p>
     <h1>我在做的东西</h1>
-    <p class="lead">一个住在 Mac 屏幕角落、帮你戒掉刷短视频的桌宠，和一个把复杂 SQL 拆成可验证事实的血缘分析器。两个都开源，都在 GitHub 上。</p>
+    <p class="lead">一个住在 Mac 屏幕角落、帮你戒掉刷短视频的桌宠，一个陪你把文章读深读透的 iPhone 文库，还有一个把复杂 SQL 拆成可验证事实的血缘分析器。</p>
     <div class="cards">
       <a class="pcard" href="#whaleup">
         <span class="tag">macOS · iPhone · Swift</span>
         <h3>🐋 鲸醒 WhaleUp</h3>
         <p>会施法的大肥鱼。看你刷太久就劝你，劝不动就飞到浏览器上把网页关掉。</p>
+        <div class="go">往下看 →</div>
+      </a>
+      <a class="pcard" href="#yuejian">
+        <span class="tag">iPhone · SwiftUI · TestFlight 测试中</span>
+        <h3>📖 阅见 Gist</h3>
+        <p>个人深读文库。划线、批注、拆长句、问 AI，回答都标出依据的原文。</p>
         <div class="go">往下看 →</div>
       </a>
       <a class="pcard" href="#scope-lineage">
@@ -306,6 +344,75 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 ./scripts/install.sh        <span class="c"># 编译、装到“应用程序”并启动</span>
 ./scripts/setup_voice.sh    <span class="c"># 可选：装她的二次元语音</span>
 ./scripts/build_safari.sh   <span class="c"># 可选：Safari 扩展</span></pre>
+  </div>
+</section>
+
+<!-- ============ 阅见 Gist ============ -->
+<section class="project" id="yuejian">
+  <div class="wrap">
+    <div class="phead">
+      <h2>阅见 Gist</h2>
+      <span class="meta">iPhone · SwiftUI</span>
+    </div>
+    <p class="tagline">面向 iPhone 的个人深读文库。把值得认真读的中英文文章收进来，读的时候划线、批注、拆长句、问 AI，读完把划线和心得留下来。</p>
+    <blockquote>原文由你掌控，模型从不改写正文。</blockquote>
+    <div class="btns">
+      <span class="status">开发预览 · TestFlight 测试中 · 尚未上架 App Store</span>
+    </div>
+
+    <h3 class="sub">一篇文章在阅见里的一生</h3>
+    <div class="steps">
+      <div class="step"><div class="dot">收</div><h4>收进来</h4><p>分享或粘贴即读；X 帖子取正文、图片和字幕稿；截图在手机上识字。按收件箱、稍后读、在读、已读分拣。</p></div>
+      <div class="step"><div class="dot">读</div><h4>读的时候</h4><p>五种颜色划线、批注。英文长句点词查义、看整句意思、逐层拆开结构。</p></div>
+      <div class="step"><div class="dot">问</div><h4>问 AI</h4><p>任何语言的文章都能生成导读、问答、出题自测。回答会标出依据的原文。</p></div>
+      <div class="step"><div class="dot">留</div><h4>留下来</h4><p>划线每天回到“回顾”；写读后心得；读完导出 Markdown 到 Obsidian。</p></div>
+    </div>
+
+    <h3 class="sub">两个最常用的时刻<small>界面示意，不是真实截图</small></h3>
+    <div class="split">
+      <div class="mock" aria-label="长句结构拆解示意">
+        <div class="bar"><span>‹ 文库</span><span>63%</span></div>
+        <p class="read"><span class="seg subj">What makes the advice that successful people give so difficult to evaluate</span> <span class="seg verb">is</span> <span class="seg obj">that we rarely know whether the habits they attribute their success to actually caused it or merely became possible after they had already succeeded.</span></p>
+        <div class="sheet">
+          <div class="tabs"><span>句意</span><span class="on">结构</span></div>
+          <div class="keys"><span class="seg subj">主语</span><span class="seg verb">谓语</span><span class="seg obj">表语</span></div>
+          <p>先理解“难以评估的原因是……”，再比较习惯与成功的因果方向。</p>
+        </div>
+      </div>
+      <div class="mock qa" aria-label="问 AI 并标出依据示意">
+        <div class="bar"><span>导读 · <b style="color:var(--ink)">问答</b></span><span>关闭</span></div>
+        <div class="q"><span class="cite-src">“difficult to evaluate”</span>作者为什么说这类建议难以评估？</div>
+        <div class="a">
+          <div class="lbl"><span>AI · 基于整篇文章</span><em>存为批注</em></div>
+          因为我们很难分清：那些习惯是成功的原因，还是成功之后才有条件养成的。<span class="cite">1</span>
+        </div>
+        <div class="src"><span class="cite">1</span> …whether the habits they attribute their success to actually caused it or merely became possible after…</div>
+        <div class="chips"><span>解释这段</span><span>用中文概括这篇</span><span>作者的核心论证是什么？</span></div>
+      </div>
+    </div>
+    <p class="note">点回答里的角标，正文直接跳回那句原文。</p>
+
+    <h3 class="sub">你的文章只在你手里</h3>
+    <div class="split">
+      <div class="panel">
+        <h4>🔒 本机优先</h4>
+        <ul>
+          <li>文章、划线、批注和对话都存在手机上</li>
+          <li>截图识字用设备端 Vision，不上传图片</li>
+          <li>服务器不保存文章正文和对话</li>
+          <li>用自己的模型时，手机直接连服务商</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>🗂️ 备份与同步</h4>
+        <ul>
+          <li>整库备份成 ZIP（含图片），恢复前自动留一份</li>
+          <li>两台设备通过 iCloud 云盘同一个文件夹同步</li>
+          <li>不配置模型也能本地阅读、摘录和复习</li>
+          <li>已读文章导出 Markdown，直接进 Obsidian</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
