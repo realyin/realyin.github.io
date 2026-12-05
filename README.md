@@ -23,3 +23,5 @@ python3 -m http.server 8765
 然后打开 http://localhost:8765 。
 
 加新项目：在首屏 `.qs` 里加一个问题，再照着现有的 `<section class="proj">` 复制一段；`en/index.html` 同样改一遍（英文页里的图片路径要加 `../`）。
+
+改了 `assets/site.css` 或 `assets/site.js` 后，把两个页面里引用它们的 `?v=` 版本号改成新的值（比如当前时间），否则访客的浏览器可能最多 10 分钟内还在用旧文件，页面会错乱。
